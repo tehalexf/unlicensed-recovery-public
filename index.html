@@ -30,27 +30,76 @@ dt{color:rgb(140,148,160)}dd{margin:0}
 ul.ev{margin:4px 0 0;padding-left:18px;font-size:13px;color:rgb(190,196,206)}
 ul.ev b{color:rgb(240,200,120);font-weight:600}
 footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
+[hidden]{display:none!important}
+.summary{background:rgb(28,31,38);border:1px solid rgb(60,66,78);border-radius:8px;
+ padding:12px 16px;margin:0 0 18px}
+.summary .big{font-size:20px;margin:0 0 6px}
+.summary .big b{color:rgb(240,200,120)}
+.summary table{border-collapse:collapse;font-size:14px;margin:6px 0}
+.summary th,.summary td{text-align:left;padding:2px 14px 2px 0}
+.summary th{color:rgb(140,148,160);font-weight:400}
+.summary td.n{text-align:right}
+.summary p{margin:6px 0;font-size:14px;color:rgb(185,190,200)}
+.d-easy{background:rgb(35,85,55);color:rgb(190,240,200)}
+.d-medium{background:rgb(95,80,30);color:rgb(245,225,160)}
+.d-complex{background:rgb(105,40,50);color:rgb(255,195,200)}
+#filters{position:sticky;top:0;z-index:5;background:rgb(16,17,20);
+ border-bottom:1px solid rgb(45,50,60);padding:8px 0;margin:0 0 8px}
+#filters .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:3px 0}
+#filters .lab{font-size:12px;color:rgb(140,148,160);min-width:72px}
+#filters button{font:inherit;font-size:13px;color:rgb(200,206,216);background:rgb(24,26,31);
+ border:1px solid rgb(55,60,72);border-radius:14px;padding:2px 10px;cursor:pointer}
+#filters button[aria-pressed=true]{background:rgb(50,80,120);border-color:rgb(90,130,180);
+ color:rgb(235,242,255)}
+#filters .count{font-size:12px;color:rgb(140,148,160);margin-left:auto}
+details.more{margin-top:10px}
+details.more>summary{cursor:pointer;font-size:13px;color:rgb(150,190,240)}
 </style></head><body><main>
-<header><h1>Unlicensed Recovery</h1><h2>Foley reference reel</h2><p>This page lists the sound effects needed for the game, grouped by area. Each entry describes what the sound should be like, where the game uses it and which variants are wanted, with a reference clip of the moment it plays. The clips are silent. On-screen markers and the timestamps under each clip show when the sound fires. Loops must be seamless; the game drives their level and pitch.</p></header>
-<nav>
-<a href="#g-flight">Flight</a>
-<a href="#g-idle-loops">Idle loops</a>
-<a href="#g-salvage">Salvage</a>
-<a href="#g-weapons">Weapons</a>
-<a href="#g-shield">Shield</a>
-<a href="#g-explosions">Explosions</a>
-<a href="#g-aliens">Aliens</a>
-<a href="#g-hud">HUD</a>
-<a href="#g-hyperspace">Hyperspace</a>
-<a href="#g-docking">Docking</a>
-<a href="#g-crew">Crew</a>
-</nav>
+<header><h1>Unlicensed Recovery</h1><h2>Foley reference reel</h2></header>
+<section class="summary" id="breakdown">
+<p class="big"><b>71</b> distinct sounds: <b>22</b> easy, <b>38</b> medium, <b>11</b> complex. About <b>200-300</b> files in total.</p>
+<table><tr><th>Difficulty</th><th>Sounds</th><th>Est. files</th><th>Meaning</th></tr>
+<tr><td><span class="tag d-easy">easy</span></td><td class="n">22</td><td class="n">62-93</td><td>common, stock-library-style sounds</td></tr>
+<tr><td><span class="tag d-medium">medium</span></td><td class="n">38</td><td class="n">100-150</td><td>less common, needs some sound design</td></tr>
+<tr><td><span class="tag d-complex">complex</span></td><td class="n">11</td><td class="n">38-57</td><td>heavily layered or designed: several stages or families, synthetic or alien</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>71</b></td><td class="n"><b>200-300</b></td><td></td></tr></table>
+<p>File estimate: 2-3 takes per sound, counted once per family or size where a sound has several (engine types, footstep surfaces, light / medium / heavy hits). 14 of the sounds are seamless loops.</p>
+</section>
+<p>This page lists the sound effects needed for the game, grouped by area. Each entry describes what the sound should be like, where the game uses it and which variants are wanted, with a reference clip of the moment it plays. The clips are silent. On-screen markers and the timestamps under each clip show when the sound fires. Loops must be seamless; the game drives their level and pitch.</p>
+<div id="filters" hidden>
+<div class="row"><span class="lab">Variants</span>
+<button type="button" data-k="v" data-v="group">One card per sound, variants folded</button>
+<button type="button" data-k="v" data-v="hide">Hide variant clips</button>
+<button type="button" data-k="v" data-v="all">Show all clips</button>
+</div>
+<div class="row"><span class="lab">Difficulty</span>
+<button type="button" data-k="diff" data-v="">All</button>
+<button type="button" data-k="diff" data-v="easy">Easy</button>
+<button type="button" data-k="diff" data-v="medium">Medium</button>
+<button type="button" data-k="diff" data-v="complex">Complex</button>
+</div>
+<div class="row"><span class="lab">Group</span>
+<button type="button" data-k="grp" data-v="">All</button>
+<button type="button" data-k="grp" data-v="g-flight">Flight</button>
+<button type="button" data-k="grp" data-v="g-idle-loops">Idle loops</button>
+<button type="button" data-k="grp" data-v="g-salvage">Salvage</button>
+<button type="button" data-k="grp" data-v="g-weapons">Weapons</button>
+<button type="button" data-k="grp" data-v="g-shield">Shield</button>
+<button type="button" data-k="grp" data-v="g-explosions">Explosions</button>
+<button type="button" data-k="grp" data-v="g-aliens">Aliens</button>
+<button type="button" data-k="grp" data-v="g-hud">HUD</button>
+<button type="button" data-k="grp" data-v="g-hyperspace">Hyperspace</button>
+<button type="button" data-k="grp" data-v="g-docking">Docking</button>
+<button type="button" data-k="grp" data-v="g-crew">Crew</button>
+<span class="count" id="fcount"></span></div>
+</div>
 <section class="group" id="g-flight"><h3>Flight</h3>
-<article id="s-engine_ignition"><h4>Main engine ignition</h4>
+<article id="s-engine_ignition" data-diff="complex" data-group="g-flight"><h4>Main engine ignition <span class="tag d-complex">complex</span></h4>
 <p>The main drive lighting from cold: a sharp ignition pop / igniter crackle, then a fast spool-up (~0.4 s) into the burn loop. One per engine family: ion drive (blue: electric zap + rising whine), chemical bells (orange: gas-ring whump + rough rumble building), alien jets (violet: wet inhale + breathy hiss).</p>
 <dl>
 <dt>Where used</dt><dd>Every ship when it starts thrusting from idle (player and AI).</dd>
 <dt>Variants wanted</dt><dd>3 engine families (ion, chemical, alien), 2-3 takes each</dd>
+<dt>Estimated files</dt><dd>6-9 (3 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: ion / chemical / alien</div>
@@ -61,12 +110,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-engine_burn"><h4>Main engine burn (loop) <span class="tag loop">loop</span></h4>
+<article id="s-engine_burn" data-diff="complex" data-group="g-flight"><h4>Main engine burn (loop) <span class="tag d-complex">complex</span> <span class="tag loop">loop</span></h4>
 <p>Steady-state thrust loop, seamless. Ion: smooth high whine over a soft roar. Chemical bells: rumbling turbulent burn, low crackle. Alien: breathy violet hiss with a slow throb. Heavy freighter drive: deeper, slower version of the chemical bell. In game, level and pitch follow throttle.</p>
 <dl>
 <dt>Where used</dt><dd>Any ship under thrust; the player&#x27;s own drive heard through the hull.</dd>
 <dt>Variants wanted</dt><dd>one loop per engine family</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>8-12 (4 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: ion / chemical / alien</div>
@@ -76,11 +126,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-rcs_puff"><h4>RCS thruster puff</h4>
+<article id="s-rcs_puff" data-diff="easy" data-group="g-flight"><h4>RCS thruster puff <span class="tag d-easy">easy</span></h4>
 <p>Small manoeuvring jets: short sharp cold-gas puffs (pfft / tsst, 0.05-0.15 s) with a tiny valve click at the start. Held strafes = a quick series or a short sustained hiss.</p>
 <dl>
 <dt>Where used</dt><dd>Every strafe / turn / docking trim.</dd>
 <dt>Variants wanted</dt><dd>6-8 short takes (random pick + pitch)</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/04_rcs_puffs.jpg" src="clips/04_rcs_puffs.mp4"></video>
@@ -91,13 +142,14 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-idle-loops"><h3>Idle loops</h3>
-<article id="s-engine_idle"><h4>Low engine hum (idle loop) <span class="tag loop">loop</span></h4>
+<article id="s-engine_idle" data-diff="medium" data-group="g-idle-loops"><h4>Low engine hum (idle loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>The drive at idle / zero throttle: a low, soft, slightly uneven hum with a faint mechanical tick (pumps, turbines spinning down to idle). Much quieter and darker than the burn loop; should sit under everything without being noticed.</p>
 <dl>
 <dt>Where used</dt><dd>Player ship idle in flight, docked with engines on, menu / title ship.</dd>
 <dt>Variants wanted</dt><dd>ion and chemical versions</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
 <dt>Note</dt><dd>Quick footage test: the three engine families held at idle throttle.</dd>
+<dt>Estimated files</dt><dd>4-6 (2 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: ion / chemical / alien</div>
@@ -107,13 +159,14 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-reactor_hum"><h4>Reactor hum (idle loop) <span class="tag loop">loop</span></h4>
+<article id="s-reactor_hum" data-diff="medium" data-group="g-idle-loops"><h4>Reactor hum (idle loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>Ship reactor ambience: a deep, warm, steady hum with a slow pulse and faint electrical fizz. Louder near the reactor; should feel alive and slightly dangerous.</p>
 <dl>
 <dt>Where used</dt><dd>Player ship interior / near reactor parts; wrecks with a live reactor.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
 <dt>Note</dt><dd>Quick footage test: a live reactor part on a hauler, before anything happens.</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/77_reactor_hum_idle.jpg" src="clips/77_reactor_hum_idle.mp4"></video>
@@ -122,13 +175,14 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-console_idle"><h4>Computer / console idle (loop) <span class="tag loop">loop</span></h4>
+<article id="s-console_idle" data-diff="easy" data-group="g-idle-loops"><h4>Computer / console idle (loop) <span class="tag d-easy">easy</span> <span class="tag loop">loop</span></h4>
 <p>Cockpit electronics: soft fan whirr, faint data chatter / relay ticks, occasional quiet chirps.</p>
 <dl>
 <dt>Where used</dt><dd>Bridge / helm, crew consoles, shipyard UI.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
 <dt>Note</dt><dd>Quick footage test: the helm consoles, seen briefly while the pilot sits down.</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/78_console_idle.jpg" src="clips/78_console_idle.mp4"></video>
@@ -141,12 +195,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-salvage"><h3>Salvage</h3>
-<article id="s-cutter_seam"><h4>Cutting laser on a seam (loop) <span class="tag loop">loop</span></h4>
+<article id="s-cutter_seam" data-diff="medium" data-group="g-salvage"><h4>Cutting laser on a seam (loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>Industrial cutting laser on a thick steel seam: steady hot hiss / sizzle with crackling molten spatter, a tonal whine that rises slowly as the seam thins. Start: quick power-up zap; stop: short zap-off with a cooling tick.</p>
 <dl>
 <dt>Where used</dt><dd>Salvage cutter (player tool) and the cutting-laser weapon when it hits metal.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/05_cutter_seam_loop.jpg" src="clips/05_cutter_seam_loop.mp4"></video>
@@ -157,12 +212,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-part_break_free"><h4>Part breaks free</h4>
+<article id="s-part_break_free" data-diff="complex" data-group="g-salvage"><h4>Part breaks free <span class="tag d-complex">complex</span></h4>
 <p>The moment a cut part separates from the wreck: a sharp metallic pop / snap as the last of the seam lets go, a short tearing groan of metal, then the freed section drifting off (low hollow resonance). Vary size and violence.</p>
 <dl>
 <dt>Where used</dt><dd>Every part separated by the cutter, by damage, or by a joint failing.</dd>
 <dt>Variants wanted</dt><dd>3-5 different takes per size (small clean pop, medium tear, heavy violent rip)</dd>
 <dt>Note</dt><dd>Deliver 3-5 DIFFERENT takes (not pitch-shifted copies): breaking several parts in a row must not repeat the same sound. The clip shows two calm takes back to back (cargo pod cut free, small pod top-down); the violent seam blow-out is its own clip.</dd>
+<dt>Estimated files</dt><dd>6-9 (3 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: 1-2 of 3 (two calm takes)</div>
@@ -172,6 +228,7 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>1.13 s</b> last of the seam lets go: pod pops free</li>
 </ul>
 </div>
+<details class="more"><summary>1 more variant clip</summary>
 <div class="clip">
 <div class="cap">Clip: 3/3 (violent: seam blows)</div>
 <video controls muted loop playsinline preload="none" poster="thumbs/07_part_break_free_3.jpg" src="clips/07_part_break_free_3.mp4"></video>
@@ -179,13 +236,15 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.00 s</b> the seam blows: bow section tears loose</li>
 </ul>
 </div>
+</details>
 </article>
-<article id="s-bolt_unscrew"><h4>Bolt tool unscrews</h4>
+<article id="s-bolt_unscrew" data-diff="easy" data-group="g-salvage"><h4>Bolt tool unscrews <span class="tag d-easy">easy</span></h4>
 <p>Pneumatic ratchet on a bolt: zzzt-clack, 3-4 bolts in a quick series, a final looser spin as each bolt comes out.</p>
 <dl>
 <dt>Where used</dt><dd>Unbolting an intact part from a wreck (clean salvage).</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Note</dt><dd>Quick footage test: the salvage torch / tool working the part right before it releases.</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/08_bolt_unscrew.jpg" src="clips/08_bolt_unscrew.mp4"></video>
@@ -194,11 +253,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-part_release"><h4>Unbolted part releases</h4>
+<article id="s-part_release" data-diff="easy" data-group="g-salvage"><h4>Unbolted part releases <span class="tag d-easy">easy</span></h4>
 <p>A clean mechanical release (not a tear): hollow metal clunk as the part comes off its socket, a short pressure / seal hiss.</p>
 <dl>
 <dt>Where used</dt><dd>After the last bolt is out; also docking clamps letting go.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/09_part_release_unbolted.jpg" src="clips/09_part_release_unbolted.mp4"></video>
@@ -208,11 +268,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-part_attach"><h4>Part snaps onto our ship</h4>
+<article id="s-part_attach" data-diff="medium" data-group="g-salvage"><h4>Part snaps onto our ship <span class="tag d-medium">medium</span></h4>
 <p>The salvaged part glides in and seats on our hull: soft servo whirr as it aligns, then a heavy magnetic clamp clunk (felt through our frame), latch clicks.</p>
 <dl>
 <dt>Where used</dt><dd>Attaching salvaged parts to the player ship.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/10_part_attach_snap.jpg" src="clips/10_part_attach_snap.mp4"></video>
@@ -221,11 +282,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-part_place_chunk"><h4>Part placement chunk</h4>
+<article id="s-part_place_chunk" data-diff="medium" data-group="g-salvage"><h4>Part placement chunk <span class="tag d-medium">medium</span></h4>
 <p>Building the ship in the hangar: the part is set onto its socket and locks with a heavy, satisfying mechanical &#x27;chunk-chunk&#x27; - two quick heavy clamp hits (seat, then lock), weighty and industrial, with a short metallic ring-out. Reference: the StarCraft II Command Center landing / building placement thunk. NOT a click and not a UI blip; heavier and drier than the in-flight &#x27;part snaps onto our ship&#x27; clamp.</p>
 <dl>
 <dt>Where used</dt><dd>Shipyard / hangar builder and the mod station refit editor: every part fitted onto a socket (also floor sub-assemblies joining).</dd>
 <dt>Variants wanted</dt><dd>3-4 takes, scaled by part size (light canard vs heavy drive)</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: 3 takes</div>
@@ -235,12 +297,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-weld_seal"><h4>Weld seals the new part</h4>
+<article id="s-weld_seal" data-diff="easy" data-group="g-salvage"><h4>Weld seals the new part <span class="tag d-easy">easy</span></h4>
 <p>Short arc-weld burst along the new joint: buzzing crackle with a bright hiss, 0.5-1 s, ending in a cooling tick.</p>
 <dl>
 <dt>Where used</dt><dd>Right after a part attaches; repairs.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Note</dt><dd>Own clip now: the weld glow right after the clamp.</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/12_weld_seal.jpg" src="clips/12_weld_seal.mp4"></video>
@@ -249,11 +312,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-tractor_cast"><h4>Tractor tether fires</h4>
+<article id="s-tractor_cast" data-diff="medium" data-group="g-salvage"><h4>Tractor tether fires <span class="tag d-medium">medium</span></h4>
 <p>Tractor emitter firing a tether: electromagnetic zap with a fast whip / zip of a line paying out.</p>
 <dl>
 <dt>Where used</dt><dd>Every tractor cast (player, drones).</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/13_tractor_cast.jpg" src="clips/13_tractor_cast.mp4"></video>
@@ -262,11 +326,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-tractor_latch"><h4>Tractor latches on</h4>
+<article id="s-tractor_latch" data-diff="easy" data-group="g-salvage"><h4>Tractor latches on <span class="tag d-easy">easy</span></h4>
 <p>The tether grabbing a target: deep magnetic thunk, a brief metallic ring from the target hull.</p>
 <dl>
 <dt>Where used</dt><dd>Tether connects to a part, rock or hulk.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/14_tractor_latch.jpg" src="clips/14_tractor_latch.mp4"></video>
@@ -275,12 +340,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-tractor_hum"><h4>Tractor tension hum (loop) <span class="tag loop">loop</span></h4>
+<article id="s-tractor_hum" data-diff="medium" data-group="g-salvage"><h4>Tractor tension hum (loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>Sustained electromagnetic hum under the tether while it holds a load; pitch and grit rise with tension / mass, wobble when the load swings.</p>
 <dl>
 <dt>Where used</dt><dd>Any held tow (tractor beam on a target).</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/15_tractor_tension_hum.jpg" src="clips/15_tractor_tension_hum.mp4"></video>
@@ -289,12 +355,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-tractor_search"><h4>Tractor searching at max range (loop) <span class="tag loop">loop</span></h4>
+<article id="s-tractor_search" data-diff="medium" data-group="g-salvage"><h4>Tractor searching at max range (loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>The tether flailing at the end of its reach with nothing to hold: a thin, wavering search hum, unstable and a little anxious.</p>
 <dl>
 <dt>Where used</dt><dd>Tractor held with no target in range.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/16_tractor_search.jpg" src="clips/16_tractor_search.mp4"></video>
@@ -303,12 +370,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-tractor_release"><h4>Tractor release</h4>
+<article id="s-tractor_release" data-diff="medium" data-group="g-salvage"><h4>Tractor release <span class="tag d-medium">medium</span></h4>
 <p>Tether letting go: a falling electric fizzle and a slack whip.</p>
 <dl>
 <dt>Where used</dt><dd>Tractor button released while towing.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Note</dt><dd>Quick footage test: tractor_markers with the trigger let go while towing.</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/17_tractor_release.jpg" src="clips/17_tractor_release.mp4"></video>
@@ -317,12 +385,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-harpoon_launch"><h4>Harpoon launch</h4>
+<article id="s-harpoon_launch" data-diff="medium" data-group="g-salvage"><h4>Harpoon launch <span class="tag d-medium">medium</span></h4>
 <p>Harpoon gun firing: heavy compressed-gas thunk, then cable paying out (a fast zipping whirr off a spool).</p>
 <dl>
 <dt>Where used</dt><dd>Harpoon shot.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Note</dt><dd>Quick footage test: the tractor grapple head (the harpoon) leaving the emitter, close-up.</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/18_harpoon_launch.jpg" src="clips/18_harpoon_launch.mp4"></video>
@@ -331,12 +400,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-harpoon_strike"><h4>Harpoon strikes</h4>
+<article id="s-harpoon_strike" data-diff="easy" data-group="g-salvage"><h4>Harpoon strikes <span class="tag d-easy">easy</span></h4>
 <p>The harpoon head biting into a hull: hard metal-in-metal impact with a short grinding lock as the barbs set.</p>
 <dl>
 <dt>Where used</dt><dd>Harpoon hit on a part / hulk.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Note</dt><dd>Quick footage test: the grapple head biting into the target, close-up.</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/19_harpoon_strike.jpg" src="clips/19_harpoon_strike.mp4"></video>
@@ -345,11 +415,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-tether_twang"><h4>Tether snaps taut (high-tension twang)</h4>
+<article id="s-tether_twang" data-diff="medium" data-group="g-salvage"><h4>Tether snaps taut (high-tension twang) <span class="tag d-medium">medium</span></h4>
 <p>High-tension cable resonance - like plucking a power line / bridge cable / cable-car wire, an echoing twang that rings and decays with a metallic shimmer. Plays whenever a tether or harpoon cable goes taut; the resonance can sustain faintly under a held tow.</p>
 <dl>
 <dt>Where used</dt><dd>Harpoon cable and tractor tether going taut; sudden load jerks.</dd>
 <dt>Variants wanted</dt><dd>3 (light, medium, heavy load)</dd>
+<dt>Estimated files</dt><dd>6-9 (3 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/20_tether_taut.jpg" src="clips/20_tether_taut.mp4"></video>
@@ -358,12 +429,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-winch_reel"><h4>Cable winch reel-in (loop) <span class="tag loop">loop</span></h4>
+<article id="s-winch_reel" data-diff="easy" data-group="g-salvage"><h4>Cable winch reel-in (loop) <span class="tag d-easy">easy</span> <span class="tag loop">loop</span></h4>
 <p>Geared winch motor hauling the cable in under load: strained whirr with a ratcheting tick, pitch dropping as the load resists.</p>
 <dl>
 <dt>Where used</dt><dd>Harpoon / tether reeling a load in.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/21_winch_reel_core.jpg" src="clips/21_winch_reel_core.mp4"></video>
@@ -373,11 +445,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-drone_launch"><h4>Drone launch</h4>
+<article id="s-drone_launch" data-diff="medium" data-group="g-salvage"><h4>Drone launch <span class="tag d-medium">medium</span></h4>
 <p>Hatch on our hull, drones unlatching: clack + short servo, small electric rotors / thrusters spinning up as they leave.</p>
 <dl>
 <dt>Where used</dt><dd>Deploying salvage drones.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/22_drone_launch.jpg" src="clips/22_drone_launch.mp4"></video>
@@ -386,12 +459,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-drone_fly"><h4>Drones flying (loop) <span class="tag loop">loop</span></h4>
+<article id="s-drone_fly" data-diff="medium" data-group="g-salvage"><h4>Drones flying (loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>Small high-revving electric thrusters, several overlapping: a swarm whirr that dopplers as they pass and fades with distance.</p>
 <dl>
 <dt>Where used</dt><dd>Any drone in flight.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/23_drones_flying.jpg" src="clips/23_drones_flying.mp4"></video>
@@ -401,12 +475,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-drone_dig"><h4>Drones digging the rock (loop) <span class="tag loop">loop</span></h4>
+<article id="s-drone_dig" data-diff="medium" data-group="g-salvage"><h4>Drones digging the rock (loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>The work sound only: drones at the rock face drilling and chiselling - small grinding mining bites, intermittent rock crumble and chips pinging off. Several drones overlap.</p>
 <dl>
 <dt>Where used</dt><dd>Drones mining or stripping a target (asteroid, wreck).</dd>
 <dt>Variants wanted</dt><dd>loop + 3-4 one-shot bites / crumbles to scatter</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>4-6 (2 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/24_drone_dig.jpg" src="clips/24_drone_dig.mp4"></video>
@@ -415,11 +490,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-drone_presence"><h4>Drone presence / idle (beeps)</h4>
+<article id="s-drone_presence" data-diff="medium" data-group="g-salvage"><h4>Drone presence / idle (beeps) <span class="tag d-medium">medium</span></h4>
 <p>The drone&#x27;s own &#x27;voice&#x27; so you know it is there and alive, not silent: soft, friendly little robot beeps, chirps and burbles at random intervals (Jetpack Cat-like cute robot beeps), very short, pitched up, never annoying. Separate from the rotor / digging sounds.</p>
 <dl>
 <dt>Where used</dt><dd>Any drone near the player: idle on the rack, flying, working; a happier chirp on arrival / task done.</dd>
 <dt>Variants wanted</dt><dd>8-12 short chirps / beeps (random pick), 2-3 &#x27;happy&#x27; / &#x27;done&#x27; chirps</dd>
+<dt>Estimated files</dt><dd>4-6 (2 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/25_drone_presence.jpg" src="clips/25_drone_presence.mp4"></video>
@@ -428,12 +504,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-vacuum_intake"><h4>Ore vacuum intake <span class="tag loop">loop</span></h4>
+<article id="s-vacuum_intake" data-diff="medium" data-group="g-salvage"><h4>Ore vacuum intake <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>Industrial vacuum intake: strong pneumatic suction roar that swells with flow, ore chunks rattling and clattering down a metal throat (gravel in a pipe).</p>
 <dl>
 <dt>Where used</dt><dd>Ore vacuum on; one rattle per chunk.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/26_vacuum_intake.jpg" src="clips/26_vacuum_intake.mp4"></video>
@@ -444,11 +521,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-asteroid_shatter"><h4>Asteroid shatters</h4>
+<article id="s-asteroid_shatter" data-diff="medium" data-group="g-salvage"><h4>Asteroid shatters <span class="tag d-medium">medium</span></h4>
 <p>Ore-veined rock splitting: deep stony crack + crunch (no air: dry, felt), a burst of grit, then gravel and boulders tumbling apart.</p>
 <dl>
 <dt>Where used</dt><dd>Asteroid broken by mining / weapons.</dd>
 <dt>Variants wanted</dt><dd>2-3 sizes</dd>
+<dt>Estimated files</dt><dd>6-9 (3 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/27_asteroid_shatter.jpg" src="clips/27_asteroid_shatter.mp4"></video>
@@ -459,11 +537,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-weapons"><h3>Weapons</h3>
-<article id="s-w_railgun_spinal"><h4>Railgun</h4>
+<article id="s-w_railgun_spinal" data-diff="complex" data-group="g-weapons"><h4>Railgun <span class="tag d-complex">complex</span></h4>
 <p>Charge (0.9 s): rising capacitor whine + electrical crackle as the coils fill breech to tip. Fire: violent electromagnetic crack / snap with a deep recoil thump through the hull. Then a hot vent hiss and coil tick-down.</p>
 <dl>
 <dt>Where used</dt><dd>railgun_spinal part.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/28_weapon_gal_railgun_spinal.jpg" src="clips/28_weapon_gal_railgun_spinal.mp4"></video>
@@ -475,11 +554,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_autocannon_rotary"><h4>Rotary autocannon</h4>
+<article id="s-w_autocannon_rotary" data-diff="medium" data-group="g-weapons"><h4>Rotary autocannon <span class="tag d-medium">medium</span></h4>
 <p>Barrel cluster spins up (motor whine), then a fast stream of punchy thumps with mechanical breech clatter; spin-down whirr when fire stops.</p>
 <dl>
 <dt>Where used</dt><dd>autocannon_rotary part; also the player&#x27;s nose cannons.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/29_weapon_gal_autocannon_rotary.jpg" src="clips/29_weapon_gal_autocannon_rotary.mp4"></video>
@@ -490,11 +570,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_mass_driver"><h4>Mass driver</h4>
+<article id="s-w_mass_driver" data-diff="medium" data-group="g-weapons"><h4>Mass driver <span class="tag d-medium">medium</span></h4>
 <p>Slow heavy shots: a deep magnetic thump-crack per slug, the mount recoiling hard (servo return), a coil hum between shots.</p>
 <dl>
 <dt>Where used</dt><dd>mass_driver part.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/30_weapon_gal_mass_driver.jpg" src="clips/30_weapon_gal_mass_driver.mp4"></video>
@@ -505,11 +586,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_pulse_laser"><h4>Pulse laser</h4>
+<article id="s-w_pulse_laser" data-diff="easy" data-group="g-weapons"><h4>Pulse laser <span class="tag d-easy">easy</span></h4>
 <p>Short clean energy pulses: a tight electric zap-pew per pulse with a capacitor tick between, no mechanical noise.</p>
 <dl>
 <dt>Where used</dt><dd>pulse_laser part.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/31_weapon_gal_pulse_laser.jpg" src="clips/31_weapon_gal_pulse_laser.mp4"></video>
@@ -520,11 +602,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_plasma_lobber"><h4>Plasma lobber</h4>
+<article id="s-w_plasma_lobber" data-diff="medium" data-group="g-weapons"><h4>Plasma lobber <span class="tag d-medium">medium</span></h4>
 <p>A bubbling / gurgling plasma charge, then a fat, slow glob launched with a throaty whoomp; sizzles in flight.</p>
 <dl>
 <dt>Where used</dt><dd>plasma_lobber part.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/32_weapon_gal_plasma_lobber.jpg" src="clips/32_weapon_gal_plasma_lobber.mp4"></video>
@@ -535,11 +618,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_ion_projector"><h4>Ion projector</h4>
+<article id="s-w_ion_projector" data-diff="medium" data-group="g-weapons"><h4>Ion projector <span class="tag d-medium">medium</span></h4>
 <p>Crackling ion discharge: an unstable electrical arc with a buzzing core tone and sharp crackles.</p>
 <dl>
 <dt>Where used</dt><dd>ion_projector part.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/33_weapon_gal_ion_projector.jpg" src="clips/33_weapon_gal_ion_projector.mp4"></video>
@@ -550,11 +634,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_ciws_turret"><h4>CIWS point defence</h4>
+<article id="s-w_ciws_turret" data-diff="medium" data-group="g-weapons"><h4>CIWS point defence <span class="tag d-medium">medium</span></h4>
 <p>Very fast rate of fire: a continuous buzz-saw brrrt burst, tracking servo whine as it slews onto the missile.</p>
 <dl>
 <dt>Where used</dt><dd>ciws_turret part (engages missiles).</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/34_weapon_gal_ciws_turret.jpg" src="clips/34_weapon_gal_ciws_turret.mp4"></video>
@@ -566,11 +651,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_flak_turret"><h4>Flak turret</h4>
+<article id="s-w_flak_turret" data-diff="medium" data-group="g-weapons"><h4>Flak turret <span class="tag d-medium">medium</span></h4>
 <p>About 5 shells/s: hollow cannon thoomp + ejection clank per shell; each shell bursts a few frames later (dull airless pop with shrapnel patter).</p>
 <dl>
 <dt>Where used</dt><dd>flak_turret part.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/35_weapon_gal_flak_turret.jpg" src="clips/35_weapon_gal_flak_turret.mp4"></video>
@@ -581,11 +667,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_missile_pod"><h4>Missile pod</h4>
+<article id="s-w_missile_pod" data-diff="medium" data-group="g-weapons"><h4>Missile pod <span class="tag d-medium">medium</span></h4>
 <p>Pod door clack open, ejection thunk, then rocket ignition whoosh tearing away. Detonations use the explosion set.</p>
 <dl>
 <dt>Where used</dt><dd>missile_pod part.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/36_weapon_gal_missile_pod.jpg" src="clips/36_weapon_gal_missile_pod.mp4"></video>
@@ -596,11 +683,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_cutter_laser"><h4>Cutting laser (weapon)</h4>
+<article id="s-w_cutter_laser" data-diff="medium" data-group="g-weapons"><h4>Cutting laser (weapon) <span class="tag d-medium">medium</span></h4>
 <p>Continuous industrial beam: hot buzzing hum with a sizzle where it bites. Overheat: power-down zap and a vent hiss; re-ignition zap.</p>
 <dl>
 <dt>Where used</dt><dd>cutter_laser part (shares the seam-cut loop when it bites metal).</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/37_weapon_gal_cutter_laser.jpg" src="clips/37_weapon_gal_cutter_laser.mp4"></video>
@@ -610,11 +698,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-w_alien_spike"><h4>Alien gun</h4>
+<article id="s-w_alien_spike" data-diff="complex" data-group="g-weapons"><h4>Alien gun <span class="tag d-complex">complex</span></h4>
 <p>Organic alien weapon: wind-up = a rising insect-like chitter as the spike glows violet; each bolt a wet, hissing plasma spit with a throaty pulse.</p>
 <dl>
 <dt>Where used</dt><dd>Alien hunters&#x27; guns; the wind-up is the player&#x27;s warning tell.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/38_weapon_alien_gun.jpg" src="clips/38_weapon_alien_gun.mp4"></video>
@@ -624,11 +713,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-hull_hit"><h4>Shot hits armour</h4>
+<article id="s-hull_hit" data-diff="medium" data-group="g-weapons"><h4>Shot hits armour <span class="tag d-medium">medium</span></h4>
 <p>Shots hitting armoured hull plating: sharp metallic smacks + ricochet whine, spark showers; heavier hits add a hollow bang through the frame.</p>
 <dl>
 <dt>Where used</dt><dd>Any projectile hitting a ship part.</dd>
 <dt>Variants wanted</dt><dd>light / medium / heavy, 3 takes each</dd>
+<dt>Estimated files</dt><dd>6-9 (3 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: light + medium</div>
@@ -640,12 +730,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-shield"><h3>Shield</h3>
-<article id="s-shield_idle"><h4>Shield hum (idle loop) <span class="tag loop">loop</span></h4>
+<article id="s-shield_idle" data-diff="easy" data-group="g-shield"><h4>Shield hum (idle loop) <span class="tag d-easy">easy</span> <span class="tag loop">loop</span></h4>
 <p>The shield up and full: a soft, steady electrical hum with a faint airy shimmer, felt more than heard.</p>
 <dl>
 <dt>Where used</dt><dd>Player ship with a shield generator, shield up.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/40_shield_idle_hum.jpg" src="clips/40_shield_idle_hum.mp4"></video>
@@ -654,11 +745,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-shield_hit"><h4>Shield hit (bubble &#x27;boing&#x27;)</h4>
+<article id="s-shield_hit" data-diff="medium" data-group="g-shield"><h4>Shield hit (bubble &#x27;boing&#x27;) <span class="tag d-medium">medium</span></h4>
 <p>A shot bouncing off the energy bubble: a springy, slightly comic &#x27;boing&#x27; / bwomm thrum with a glassy shimmer as the hex ripple spreads. The hit must NOT sound like an explosion - nothing reaches the hull.</p>
 <dl>
 <dt>Where used</dt><dd>Every hit absorbed by the shield; ship-to-ship shield bumps.</dd>
 <dt>Variants wanted</dt><dd>light / medium / heavy</dd>
+<dt>Estimated files</dt><dd>6-9 (3 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: light / medium / heavy (3 hits)</div>
@@ -671,11 +763,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-shield_down"><h4>Shield depleted</h4>
+<article id="s-shield_down" data-diff="medium" data-group="g-shield"><h4>Shield depleted <span class="tag d-medium">medium</span></h4>
 <p>The shield breaking: a falling power-down sweep (pitch dives, crackle as the hex dissolves), then a harsh warning beep-beep.</p>
 <dl>
 <dt>Where used</dt><dd>Shield hp reaches 0.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/42_shield_depleted.jpg" src="clips/42_shield_depleted.mp4"></video>
@@ -685,11 +778,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-shield_up"><h4>Shield back online</h4>
+<article id="s-shield_up" data-diff="medium" data-group="g-shield"><h4>Shield back online <span class="tag d-medium">medium</span></h4>
 <p>The shield rebooting: a rising power-up sweep that resolves into the idle hum. No beeps (the beep-beep is only for the warning).</p>
 <dl>
 <dt>Where used</dt><dd>Shield reboots after being down.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/43_shield_online.jpg" src="clips/43_shield_online.mp4"></video>
@@ -701,11 +795,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-explosions"><h3>Explosions</h3>
-<article id="s-explosion_small"><h4>Explosion - small</h4>
+<article id="s-explosion_small" data-diff="easy" data-group="g-explosions"><h4>Explosion - small <span class="tag d-easy">easy</span></h4>
 <p>One small part killed: sharp crack + short fireball pop, a few shards. Muffled (no air), felt.</p>
 <dl>
 <dt>Where used</dt><dd>Small part kills, missile hits, flak on drones, chain detonations (pick variants).</dd>
 <dt>Variants wanted</dt><dd>4+</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: 1/1 on film (one hull section)</div>
@@ -715,11 +810,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-explosion_medium"><h4>Explosion - medium</h4>
+<article id="s-explosion_medium" data-diff="medium" data-group="g-explosions"><h4>Explosion - medium <span class="tag d-medium">medium</span></h4>
 <p>A hull section destroyed: crack + fireball whoomp, metal shards spraying, plates and cables drifting with a short metallic rain.</p>
 <dl>
 <dt>Where used</dt><dd>Section kills, fuel tank cook-offs, chain reactions (several mediums staggered 0.1-0.3 s).</dd>
 <dt>Variants wanted</dt><dd>4+</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: 1/3 (secondary blast)</div>
@@ -728,6 +824,7 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.27 s</b> secondary blast in the wreck</li>
 </ul>
 </div>
+<details class="more"><summary>2 more variant clips</summary>
 <div class="clip">
 <div class="cap">Clip: 2/3 (chain: mediums staggered)</div>
 <video controls muted loop playsinline preload="none" poster="thumbs/46_explosion_medium_chain.jpg" src="clips/46_explosion_medium_chain.mp4"></video>
@@ -743,12 +840,14 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.00 s</b> first fuel tank cooks off: the tanks go up in a cascade</li>
 </ul>
 </div>
+</details>
 </article>
-<article id="s-explosion_large"><h4>Explosion - large</h4>
+<article id="s-explosion_large" data-diff="medium" data-group="g-explosions"><h4>Explosion - large <span class="tag d-medium">medium</span></h4>
 <p>Big blast: huge low concussion (sub-bass hit), plasma roar, a long rumbling tail and debris.</p>
 <dl>
 <dt>Where used</dt><dd>Reactor / core blasts, big tank clusters.</dd>
 <dt>Variants wanted</dt><dd>3</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: 1/3 (reactor part)</div>
@@ -757,6 +856,7 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.37 s</b> reactor part blows: large blast</li>
 </ul>
 </div>
+<details class="more"><summary>2 more variant clips</summary>
 <div class="clip">
 <div class="cap">Clip: 2/3 (fuel tank cluster)</div>
 <video controls muted loop playsinline preload="none" poster="thumbs/49_explosion_large_tanks.jpg" src="clips/49_explosion_large_tanks.mp4"></video>
@@ -771,12 +871,14 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.18 s</b> explosion large</li>
 </ul>
 </div>
+</details>
 </article>
-<article id="s-explosion_ship_death"><h4>Explosion - ship death</h4>
+<article id="s-explosion_ship_death" data-diff="complex" data-group="g-explosions"><h4>Explosion - ship death <span class="tag d-complex">complex</span></h4>
 <p>A whole ship going: the biggest variant, layered blast + structural tearing + debris storm. Hunter kills and the player&#x27;s death both use it (player version heard through our own frame, crisper).</p>
 <dl>
 <dt>Where used</dt><dd>Any ship destroyed (hunter destroyed, player death).</dd>
 <dt>Variants wanted</dt><dd>2-3</dd>
+<dt>Estimated files</dt><dd>4-6 (2 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: 1/2 (our ship, core lost)</div>
@@ -785,6 +887,7 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.37 s</b> core goes: our ship blows apart (heard through our own frame)</li>
 </ul>
 </div>
+<details class="more"><summary>1 more variant clip</summary>
 <div class="clip">
 <div class="cap">Clip: 2/2 (alien hunter destroyed)</div>
 <video controls muted loop playsinline preload="none" poster="thumbs/52_explosion_ship_death_hunter.jpg" src="clips/52_explosion_ship_death_hunter.mp4"></video>
@@ -792,12 +895,14 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.38 s</b> hunter hit: it blows apart</li>
 </ul>
 </div>
+</details>
 </article>
-<article id="s-reactor_critical"><h4>Reactor going critical, then blast</h4>
+<article id="s-reactor_critical" data-diff="complex" data-group="g-explosions"><h4>Reactor going critical, then blast <span class="tag d-complex">complex</span></h4>
 <p>A reactor about to blow: a rising, pulsing warm-up (electrical whine climbing in pitch, alarms of the machine itself, crackling arcs) for 1-3 s, then the large blast. Should feel dangerous, not like just another explosion.</p>
 <dl>
 <dt>Where used</dt><dd>Reactor breach (shipbreak), meltdown.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/53_reactor_going_critical.jpg" src="clips/53_reactor_going_critical.mp4"></video>
@@ -807,12 +912,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-metal_creak"><h4>Metal creaking under pressure</h4>
+<article id="s-metal_creak" data-diff="medium" data-group="g-explosions"><h4>Metal creaking under pressure <span class="tag d-medium">medium</span></h4>
 <p>Subnautica-style deep metal creaks and groans of a hull under very heavy pressure / stress: long, low, slow bends with occasional sharp pings and pops of rivets. Several variants to scatter.</p>
 <dl>
 <dt>Where used</dt><dd>Derelicts under tractor tow or being cut, hull close to breaking up, low player hull, crew interiors (rare ambient).</dd>
 <dt>Variants wanted</dt><dd>5-6</dd>
 <dt>Note</dt><dd>MOCK clip (labelled): no in-game visual; a derelict hull still with a slow push-in and shakes at each creak.</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/54_metal_creak.jpg" src="clips/54_metal_creak.mp4"></video>
@@ -827,11 +933,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-aliens"><h3>Aliens</h3>
-<article id="s-alien_warp_in"><h4>Alien hunter warps in</h4>
+<article id="s-alien_warp_in" data-diff="complex" data-group="g-aliens"><h4>Alien hunter warps in <span class="tag d-complex">complex</span></h4>
 <p>Alien tech is organic and eerie: a violet bloom with a wet, inhaling whoosh and a low pressure thump as the hunter appears.</p>
 <dl>
 <dt>Where used</dt><dd>Alien hunters arriving.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/55_alien_warp_in.jpg" src="clips/55_alien_warp_in.mp4"></video>
@@ -843,11 +950,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-hud"><h3>HUD</h3>
-<article id="s-hud_acquire"><h4>Target acquired (you spot targets)</h4>
+<article id="s-hud_acquire" data-diff="easy" data-group="g-hud"><h4>Target acquired (you spot targets) <span class="tag d-easy">easy</span></h4>
 <p>Cockpit UI, dry and centred: quick rising digital ticks / a small servo-like chirp as each bracket appears.</p>
 <dl>
 <dt>Where used</dt><dd>Target markers appear on new contacts.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/56_hud_acquire_targets.jpg" src="clips/56_hud_acquire_targets.mp4"></video>
@@ -856,11 +964,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-hud_lock"><h4>You lock on</h4>
+<article id="s-hud_lock" data-diff="easy" data-group="g-hud"><h4>You lock on <span class="tag d-easy">easy</span></h4>
 <p>Your lock confirming on a target: a firm two-tone confirm beep, satisfying, short.</p>
 <dl>
 <dt>Where used</dt><dd>Player lock-on completes.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/57_hud_you_lock_on.jpg" src="clips/57_hud_you_lock_on.mp4"></video>
@@ -869,11 +978,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-hud_locked"><h4>You are being locked on</h4>
+<article id="s-hud_locked" data-diff="easy" data-group="g-hud"><h4>You are being locked on <span class="tag d-easy">easy</span></h4>
 <p>An enemy charging / locking on you: an urgent, rising warning tone (faster pulse as their charge fills), clearly different from your own lock.</p>
 <dl>
 <dt>Where used</dt><dd>Enemy gun charging at the player (red closing brackets).</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/58_hud_being_locked.jpg" src="clips/58_hud_being_locked.mp4"></video>
@@ -882,12 +992,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-ui_clicks"><h4>UI select / confirm / back / error</h4>
+<article id="s-ui_clicks" data-diff="easy" data-group="g-hud"><h4>UI select / confirm / back / error <span class="tag d-easy">easy</span></h4>
 <p>Menu UI: hover tick, select click, confirm blip, back blip, error buzz. Dry, consistent family.</p>
 <dl>
 <dt>Where used</dt><dd>All menus and the shipyard.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Note</dt><dd>Quick footage test: the shipyard part list being browsed (hover / select).</dd>
+<dt>Estimated files</dt><dd>10-15 (5 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/59_ui_clicks.jpg" src="clips/59_ui_clicks.mp4"></video>
@@ -896,11 +1007,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-alarm_klaxon"><h4>Meltdown klaxon / low hull stinger</h4>
+<article id="s-alarm_klaxon" data-diff="easy" data-group="g-hud"><h4>Meltdown klaxon / low hull stinger <span class="tag d-easy">easy</span></h4>
 <p>Ship alarms: meltdown klaxon (looping, urgent) and a short low-hull warning stinger.</p>
 <dl>
 <dt>Where used</dt><dd>Player core breached; hull below a threshold.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>4-6 (2 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/60_alarm_klaxon.jpg" src="clips/60_alarm_klaxon.mp4"></video>
@@ -912,11 +1024,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-hyperspace"><h3>Hyperspace</h3>
-<article id="s-jump_spool"><h4>Jump drive spool-up</h4>
+<article id="s-jump_spool" data-diff="complex" data-group="g-hyperspace"><h4>Jump drive spool-up <span class="tag d-complex">complex</span></h4>
 <p>A rising multi-layer drive whine over ~2 s with mechanical locks clunking in and a pulsing hum building.</p>
 <dl>
 <dt>Where used</dt><dd>Every jump, before the punch.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/61_jump_spool.jpg" src="clips/61_jump_spool.mp4"></video>
@@ -925,11 +1038,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-jump_punch"><h4>Jump punch-out</h4>
+<article id="s-jump_punch" data-diff="complex" data-group="g-hyperspace"><h4>Jump punch-out <span class="tag d-complex">complex</span></h4>
 <p>The ship stretches and snaps into the tunnel: a deep whoomp + bright tearing whoosh, sucked away.</p>
 <dl>
 <dt>Where used</dt><dd>Leaving a sector.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/62_jump_punch_out.jpg" src="clips/62_jump_punch_out.mp4"></video>
@@ -938,12 +1052,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-jump_tunnel"><h4>Hyperspace tunnel (loop) <span class="tag loop">loop</span></h4>
+<article id="s-jump_tunnel" data-diff="medium" data-group="g-hyperspace"><h4>Hyperspace tunnel (loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>Cruising in the tunnel: a dense rushing roar with a pitched-up tonal drone, streaks whipping past (airy whooshes).</p>
 <dl>
 <dt>Where used</dt><dd>In hyperspace (also the title screen).</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/63_jump_tunnel.jpg" src="clips/63_jump_tunnel.mp4"></video>
@@ -954,11 +1069,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-jump_arrive"><h4>Jump-in (drop-out)</h4>
+<article id="s-jump_arrive" data-diff="complex" data-group="g-hyperspace"><h4>Jump-in (drop-out) <span class="tag d-complex">complex</span></h4>
 <p>Dropping out: space crumples open like crushed foil (crackling tear), a suck-back and a low settling thump.</p>
 <dl>
 <dt>Where used</dt><dd>Arriving in a sector or at a station.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: 1/2 (gameplay)</div>
@@ -968,6 +1084,7 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.77 s</b> settled in the new sector</li>
 </ul>
 </div>
+<details class="more"><summary>1 more variant clip</summary>
 <div class="clip">
 <div class="cap">Clip: 2/2 (title screen, softer)</div>
 <video controls muted loop playsinline preload="none" poster="thumbs/65_jump_in_dropout_title.jpg" src="clips/65_jump_in_dropout_title.mp4"></video>
@@ -975,14 +1092,16 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 <li><b>0.17 s</b> the tunnel crumples away: drop-out</li>
 </ul>
 </div>
+</details>
 </article>
 </section>
 <section class="group" id="g-docking"><h3>Docking</h3>
-<article id="s-dock_gate_beep"><h4>Guidance gate light beeps</h4>
+<article id="s-dock_gate_beep" data-diff="easy" data-group="g-docking"><h4>Guidance gate light beeps <span class="tag d-easy">easy</span></h4>
 <p>Docking guidance: a soft, clean beep per gate light as the ship passes through (a rhythmic, rising sequence), over a low electrical hum.</p>
 <dl>
 <dt>Where used</dt><dd>Approach through the holo guidance gates.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/66_dock_gate_beeps.jpg" src="clips/66_dock_gate_beeps.mp4"></video>
@@ -991,11 +1110,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-hangar_entry"><h4>Hangar entry</h4>
+<article id="s-hangar_entry" data-diff="medium" data-group="g-docking"><h4>Hangar entry <span class="tag d-medium">medium</span></h4>
 <p>Passing the outer doors into the hangar: a heavy door / pressure-seal whoosh and the acoustic space opening up into a big metal hall (reverb bloom).</p>
 <dl>
 <dt>Where used</dt><dd>Entering the station hangar.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/67_hangar_entry.jpg" src="clips/67_hangar_entry.mp4"></video>
@@ -1005,11 +1125,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-dock_klaxon"><h4>Hangar klaxon</h4>
+<article id="s-dock_klaxon" data-diff="easy" data-group="g-docking"><h4>Hangar klaxon <span class="tag d-easy">easy</span></h4>
 <p>Industrial warning horn in the hangar: a few long klaxon blasts (reverberant) while the pad / elevator moves.</p>
 <dl>
 <dt>Where used</dt><dd>Pad elevator starting; hangar doors cycling.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/68_hangar_klaxon.jpg" src="clips/68_hangar_klaxon.mp4"></video>
@@ -1019,11 +1140,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-landing_gear"><h4>Landing gear fold-out</h4>
+<article id="s-landing_gear" data-diff="medium" data-group="g-docking"><h4>Landing gear fold-out <span class="tag d-medium">medium</span></h4>
 <p>Gear deploying: a hydraulic hiss, then a compactor-like machinery whirr as the legs unfold, ending in a lock clunk.</p>
 <dl>
 <dt>Where used</dt><dd>Descent onto a pad (before touchdown).</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/69_landing_gear_unfold.jpg" src="clips/69_landing_gear_unfold.mp4"></video>
@@ -1033,11 +1155,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-touchdown"><h4>Touchdown</h4>
+<article id="s-touchdown" data-diff="medium" data-group="g-docking"><h4>Touchdown <span class="tag d-medium">medium</span></h4>
 <p>The ship settling on the pad: gear struts compress (hydraulic sigh, metal settle), docking clamps clunk-clunk.</p>
 <dl>
 <dt>Where used</dt><dd>Landing on a pad.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/70_touchdown_pad.jpg" src="clips/70_touchdown_pad.mp4"></video>
@@ -1046,11 +1169,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-steam_hiss"><h4>Steam / pressure hiss</h4>
+<article id="s-steam_hiss" data-diff="easy" data-group="g-docking"><h4>Steam / pressure hiss <span class="tag d-easy">easy</span></h4>
 <p>Pressure release after landing: a long steam hiss from the vents / gear, tapering off.</p>
 <dl>
 <dt>Where used</dt><dd>After touchdown; also docking clamp release.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/71_steam_hiss_pad.jpg" src="clips/71_steam_hiss_pad.mp4"></video>
@@ -1059,12 +1183,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-elevator"><h4>Pad elevator ride (loop) <span class="tag loop">loop</span></h4>
+<article id="s-elevator" data-diff="medium" data-group="g-docking"><h4>Pad elevator ride (loop) <span class="tag d-medium">medium</span> <span class="tag loop">loop</span></h4>
 <p>The heavy platform lowering: a deep motor drone + rumble, rhythmic clanks as it passes shaft sections, a heavy stop thud.</p>
 <dl>
 <dt>Where used</dt><dd>Docked pad descending to the hangar.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
 <dt>Loop</dt><dd>Yes: seamless, level and pitch driven by the game</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/72_pad_elevator.jpg" src="clips/72_pad_elevator.mp4"></video>
@@ -1075,12 +1200,13 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-mech_hiss_whirr"><h4>Hiss + machinery whirr (mechanical actions)</h4>
+<article id="s-mech_hiss_whirr" data-diff="medium" data-group="g-docking"><h4>Hiss + machinery whirr (mechanical actions) <span class="tag d-medium">medium</span></h4>
 <p>A family of compactor-like mechanical sounds: a pneumatic hiss followed by a geared machinery whirr and a final clunk. Reused (with variants) for every mechanical action.</p>
 <dl>
 <dt>Where used</dt><dd>Landing gear fold-out and fold-in, docking clamps, hangar doors, pad elevator start / stop, drone bay hatch, missile pod doors, part attach clamp, turret traverse start.</dd>
 <dt>Variants wanted</dt><dd>4-6 (short / long, light / heavy)</dd>
 <dt>Note</dt><dd>Quick footage test: the mod station unfolding and clamping on (mechanical actions).</dd>
+<dt>Estimated files</dt><dd>4-6 (2 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/73_mech_hiss_whirr.jpg" src="clips/73_mech_hiss_whirr.mp4"></video>
@@ -1094,11 +1220,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <section class="group" id="g-crew"><h3>Crew</h3>
-<article id="s-ladder_climb"><h4>Ladder climb</h4>
+<article id="s-ladder_climb" data-diff="easy" data-group="g-crew"><h4>Ladder climb <span class="tag d-easy">easy</span></h4>
 <p>Subnautica-like ladder: hand grips on rounded steel rungs and boot soles on rungs (rubber on steel, light ring), suit fabric rustle, in rhythm with the climb.</p>
 <dl>
 <dt>Where used</dt><dd>Crew climbing ladders between decks.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/74_ladder_climb.jpg" src="clips/74_ladder_climb.mp4"></video>
@@ -1110,11 +1237,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-footsteps"><h4>Footsteps</h4>
+<article id="s-footsteps" data-diff="easy" data-group="g-crew"><h4>Footsteps <span class="tag d-easy">easy</span></h4>
 <p>Grip boots, firm heel-toe steps about 2 per second. Must not sound cheap: plenty of takes, subtle gear rattle. Surfaces: metal deck plate (resonant), plastic panel (dull click), rock (gritty crunch), alloy grating (bright ringing), tarp / fabric (soft rustle).</p>
 <dl>
 <dt>Where used</dt><dd>Crew walking anywhere; surface picked from the floor material.</dd>
 <dt>Variants wanted</dt><dd>per surface: metal, plastic, rock, alloy grating, tarp; 8+ takes each</dd>
+<dt>Estimated files</dt><dd>10-15 (5 sets x 2-3 takes)</dd>
 </dl>
 <div class="clip">
 <div class="cap">Clip: metal deck plates (1 of 5 surfaces)</div>
@@ -1125,11 +1253,12 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </ul>
 </div>
 </article>
-<article id="s-seat"><h4>Pilot seat</h4>
+<article id="s-seat" data-diff="easy" data-group="g-crew"><h4>Pilot seat <span class="tag d-easy">easy</span></h4>
 <p>Padded pilot seat taking a body: vinyl squeak, frame creak, harness buckle clicks.</p>
 <dl>
 <dt>Where used</dt><dd>Taking the helm / any seat.</dd>
 <dt>Variants wanted</dt><dd>1-2 takes</dd>
+<dt>Estimated files</dt><dd>2-3</dd>
 </dl>
 <div class="clip">
 <video controls muted loop playsinline preload="none" poster="thumbs/76_pilot_seat.jpg" src="clips/76_pilot_seat.mp4"></video>
@@ -1141,4 +1270,40 @@ footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
 </article>
 </section>
 <footer>Unlicensed Recovery - sound reference. Clips are work-in-progress game footage.</footer>
+<script>
+(function(){
+var bar=document.getElementById('filters');if(!bar)return;bar.hidden=false;
+var st={diff:{},grp:{},v:'group'};
+var arts=[].slice.call(document.querySelectorAll('article[data-diff]'));
+var secs=[].slice.call(document.querySelectorAll('section.group'));
+var mores=[].slice.call(document.querySelectorAll('details.more'));
+var cnt=document.getElementById('fcount');
+function any(o){for(var k in o){if(o[k])return true;}return false;}
+function apply(){
+ var n=0,fd=any(st.diff),fg=any(st.grp);
+ arts.forEach(function(a){
+  var ok=(!fd||st.diff[a.getAttribute('data-diff')])&&(!fg||st.grp[a.getAttribute('data-group')]);
+  a.hidden=!ok;if(ok)n++;});
+ secs.forEach(function(s){s.hidden=!s.querySelector('article:not([hidden])');});
+ cnt.textContent='Showing '+n+' of '+arts.length+' sounds';
+}
+function setVariants(v){
+ st.v=v;
+ mores.forEach(function(d){d.hidden=(v==='hide');d.open=(v==='all');});
+}
+function paint(){
+ [].forEach.call(bar.querySelectorAll('button'),function(b){
+  var k=b.getAttribute('data-k'),v=b.getAttribute('data-v'),on;
+  if(k==='v')on=(st.v===v);else if(v==='')on=!any(st[k]);else on=!!st[k][v];
+  b.setAttribute('aria-pressed',on?'true':'false');});
+}
+bar.addEventListener('click',function(ev){
+ var b=ev.target.closest('button');if(!b)return;
+ var k=b.getAttribute('data-k'),v=b.getAttribute('data-v');
+ if(k==='v')setVariants(v);else if(v==='')st[k]={};else st[k][v]=!st[k][v];
+ paint();apply();
+});
+paint();apply();
+})();
+</script>
 </main></body></html>

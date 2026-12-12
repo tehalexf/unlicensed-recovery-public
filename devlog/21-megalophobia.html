@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Everything gets bigger except the door</title><style>
+html{color-scheme:dark}
+body{background:#15171c;color:#dde1e8;font:18px/1.65 system-ui,"Segoe UI",sans-serif;margin:0}
+main{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+a{color:#f0b35a} a:visited{color:#d9a55a}
+h1,h2,h3{color:#fff;line-height:1.25} h1{font-size:32px;margin-bottom:6px} h2{margin-top:38px}
+p.dek{color:#b9c0cc;font-size:19px;margin-top:0}
+img,video{max-width:100%;height:auto;border-radius:6px;display:block;margin:18px auto 6px;background:#000}
+p.cap{color:#9aa3b2;font-size:15px;text-align:center;margin-top:0}
+table{border-collapse:collapse;margin:12px 0;font-size:16px} td,th{border:1px solid #3a3f4a;padding:5px 9px}
+code{background:#262a33;padding:1px 5px;border-radius:4px;font-size:.9em}
+blockquote{border-left:3px solid #f0b35a;margin:10px 0;padding:2px 14px;color:#b9c0cc}
+nav{display:flex;justify-content:space-between;gap:16px;margin:18px 0;font-size:15px}
+.card{background:#1c1f26;border:1px solid #2c313b;border-radius:8px;padding:12px 16px;margin:10px 0}
+.card .hook{color:#9aa3b2;font-size:16px}
+footer{color:#6f7786;font-size:14px;margin-top:40px}
+*{animation:none!important;transition:none!important}
+</style></head><body><main><nav><a href="20-going-3d.html">&larr; Eighty metres up was a nice place to hide</a><a href="index.html">All posts</a><a href="22-snakes-and-camels.html">You&#x27;re a camel &rarr;</a></nav><h1>Everything gets bigger except the door</h1>
+<p class="dek"><i>My salvage tug is 22 m long. The station it docks in ended up 3.3 km long.</i></p>
+<h2>It's just a bunch of squares</h2>
+<p>Before building anything I rendered station concepts offline and picked a drum with a big front face covered in docking slots, Elite style. The hub with six docking spokes lost, and so did the ring of bays around the equator.</p>
+<p>The version that made it into the game was a lot humbler. It had 288 identical plates, 17.6 m each, laid out in a grid, with 120 raised rectangles on top and 260 random boxes sprinkled over everything. I looked at it and wrote one line in my notes. It's just a bunch of squares.</p>
+<p>So I threw out the sprinkles and put down kitbash that had a reason to be there. Lattice towers. A 25 m comms dish. Radiator wings, cargo racks with containers clamped on, and pipes that always end in something. I ended up with a decent model of a 264 m station with a 660 m ring.</p>
+<p>I felt nothing. It was nicely detailed and about as scary as a parking garage.</p>
+<p>That's when I wrote the brief I should have started with. The word at the top was megalophobia. Make it five to seven times bigger and keep the dock the same size. Make it long, not a short fat cylinder. At that size a solid ring would be an absurd amount of metal, so the ring should be scaffolding. And the supports shouldn't look like concrete pillars.</p>
+<h2>A string of pearls on a dowel</h2>
+<p>I rebuilt everything behind the dock head in the engine. The station went to 3.3 km long. The ring went to 2.7 km, built from 96 lattice segments, each a four-chord truss with cross-bracing between the frames. A little over half the bays got pressurised habitat pods, with catwalks strung between them. Plating only went where something needs to hold air.</p>
+<p>Then it went wrong in small, annoying ways. The first hull was 440 m in radius and 650 m long. That's a short fat drum, the exact thing I'd just complained about. The greebles came out as a can on every tile. A row of spherical tanks along the hull looked like a string of pearls. From behind, the radiator wings were solid black slabs.</p>
+<p>When I looked at it properly I realised I'd misread my own brief. Sure, the station was bigger. But the dock head was still tiny next to the mouth, stuck on a skinny collar like a dowel in a cork. I wanted a face. That meant leaving the mouth and the holograms alone and making the face around them three to six times bigger. The spider-web pattern on it should be round rings with radial lines. The panels looked like someone had ruled them on with a straightedge, flat across a curved surface. And one light pole by the mouth threw its shadow somewhere it had no business being.</p>
+<p>The outer ring I liked. Kind of perfect, actually. It stayed.</p>
+<p>So the front became a 1.12 km round face with nine concentric ring beams. The radial ribs start at 12 near the middle and double twice to 48 at the rim, so the sectors keep roughly the same proportions all the way out. All the plating is tessellated along the curve, ribs included, and each greeble sits on the surface normal at its own spot.</p>
+<p>The mouth didn't grow a centimetre.</p>
+<img src="media/21-megalophobia/station-rounds.jpg" alt="The station from the same 3/4 camera across three rounds" loading="lazy">
+<p class="cap"><i>The camera never moved. The 264 m one is the parking garage.</i></p>
+<img src="media/21-megalophobia/arrival.jpg" alt="The arrival camera in round two and round three" loading="lazy">
+<p class="cap"><i>Arrival camera, second and third rounds. The mouth and holograms are identical in both.</i></p>
+<p>The pole shadow turned out to have nothing to do with the pole. The shadow cascade started at the ship, about 185 m out, so anything closer to the camera fell outside it. A third cascade sorted it out. The curved face cost about 40 percent more triangles and at most 0.45 ms of GPU time, which I'll happily pay.</p>
+<h2>Subnautica envy</h2>
+<p>The gate started as one line in my notes, a warp gate with a swirl for the megalophobia. I loved the swirl from the first render and it has barely changed since. Everything around it kept going wrong.</p>
+<p>The early gate had no sense of scale at all, and for some reason there was debris spinning around inside the portal. I wanted fog. Subnautica is so good at this. The murk swallows the far end of something huge, and that's how you know it's huge. So I added distance fog, haze sheets with light shafts, kitbash and tiny things to measure by, mostly 70 m haulers and windows a metre across. Tram lights crawled along the structure too. It still looked like a swirl in a hoop. Every framing was full of swirl, and the ring was a thin band of dotted lights.</p>
+<p>I pulled the camera back to 5.3 km so the whole gate sat against space. I gave the ring a real cross-section 240 m deep and scattered kitbash at roughly 70, 26 and 10 m. A convoy of nine haulers flies in for scale. I tried Bevy's volumetric fog for the light shafts, and at kilometre scale it added exactly zero light. A haze sheet behind the gate fakes them now.</p>
+<p>Then it looked like a car showroom. Everything was evenly lit and glowing too much. The gate wasn't receiving any shadows, because every mesh had shadow receiving switched off, and the cascade was fitted around the ship anyway, kilometres away. Now a single raking key light from the camera's left lights one side and leaves the other in deep shadow, and the front ring shadows the rings behind it. Bloom went from 0.22 down to 0.05. 0.22 sounds small until you see 0.05 next to it.</p>
+<p>That raking light showed up the next problem. The rings were built from flat chord segments with one normal each, so they read as polygons. The surfaces looked flat too. At 2.6 km one pixel covers about 1.3 m, so the seams in the scanned metal texture were smaller than a pixel and the repetition was all you saw. I wrote a plating shader with panels about 9 m across, jittered value and a slight tilt, rivets, worn edges and soot. The small stuff fades out by pixel footprint, so distant walls don't fizz. Curved walls got smooth normals, and floodlights on the towers now throw visible pools onto the face.</p>
+<img src="media/21-megalophobia/warpgate.jpg" alt="The warp gate in the second and fifth passes, from the chase camera" loading="lazy">
+<p class="cap"><i>Chase camera. The haze-and-swirl version is on the left, and the one in the game now is on the right.</i></p>
+<video preload="metadata" src="media/21-megalophobia/warpgate-orbit.mp4" controls muted loop playsinline></video>
+<p class="cap"><i>Slow orbit at 4.6 km.</i></p>
+<p>From the distances where the gate actually looks enormous, the rivets and seams are under a pixel. You can only read the plating in close-ups, and from that close it looks normal-sized again. Back at the station, the head inside the mouth ring still runs an older shader and looks noticeably cleaner than the face around it, like a new front door on an old house.</p><nav><a href="20-going-3d.html">&larr; Eighty metres up was a nice place to hide</a><a href="index.html">All posts</a><a href="22-snakes-and-camels.html">You&#x27;re a camel &rarr;</a></nav></main></body></html>

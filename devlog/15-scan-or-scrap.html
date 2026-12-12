@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Molecules or money</title><style>
+html{color-scheme:dark}
+body{background:#15171c;color:#dde1e8;font:18px/1.65 system-ui,"Segoe UI",sans-serif;margin:0}
+main{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+a{color:#f0b35a} a:visited{color:#d9a55a}
+h1,h2,h3{color:#fff;line-height:1.25} h1{font-size:32px;margin-bottom:6px} h2{margin-top:38px}
+p.dek{color:#b9c0cc;font-size:19px;margin-top:0}
+img,video{max-width:100%;height:auto;border-radius:6px;display:block;margin:18px auto 6px;background:#000}
+p.cap{color:#9aa3b2;font-size:15px;text-align:center;margin-top:0}
+table{border-collapse:collapse;margin:12px 0;font-size:16px} td,th{border:1px solid #3a3f4a;padding:5px 9px}
+code{background:#262a33;padding:1px 5px;border-radius:4px;font-size:.9em}
+blockquote{border-left:3px solid #f0b35a;margin:10px 0;padding:2px 14px;color:#b9c0cc}
+nav{display:flex;justify-content:space-between;gap:16px;margin:18px 0;font-size:15px}
+.card{background:#1c1f26;border:1px solid #2c313b;border-radius:8px;padding:12px 16px;margin:10px 0}
+.card .hook{color:#9aa3b2;font-size:16px}
+footer{color:#6f7786;font-size:14px;margin-top:40px}
+*{animation:none!important;transition:none!important}
+</style></head><body><main><nav><a href="14-sheet-metal.html">&larr; Pressed vinyl flooring, in space</a><a href="index.html">All posts</a><a href="16-the-gpu-was-idle.html">Paying for a 5090 to watch it nap &rarr;</a></nav><h1>Molecules or money</h1>
+<p class="dek"><i>Every unknown part on a wreck is either some ore and 20 credits, or a blueprint.</i></p>
+<p>My loop prototypes covered what you do inside one node. None of them said why you'd do it twenty times in a row, or what you'd still have after you died. I kept putting that off because maps are boring to build.</p>
+<h2>The fence wants its cut</h2>
+<p>I built the boring map anyway. A run is a string of sectors, each one read left to right, from the fence's mobile station to an exit. Derelicts show up most, because pulling wrecks apart is the game. You only see what kind of node is one jump ahead.</p>
+<p>At the exit the fence takes a cut. The first sector wanted 800 credits. At 20 credits a scrapped part, that's forty parts, which is a lot of chopping. The second wanted 1,000 and it keeps climbing. If you leave short, the run's over. If you die, the debrief just says SIGNAL LOST. You get paid in infamy either way, and infamy buys unlocks between runs.</p>
+<img src="media/15-scan-or-scrap/sector-map.jpg" alt="The first sector map, a flat graph with a legend, next to a 3D holotable version of the same graph" loading="lazy">
+<p class="cap"><i>The flat map I got bored of, and its replacement.</i></p>
+<h2>My holotable was a roller coaster</h2>
+<p>The flat map worked fine, and I didn't like looking at it. My note at the time said it was a good idea that needed to look like Elite Dangerous or Void Crew, so 3D from a three-quarter angle, with proper holograms.</p>
+<p>I mocked up four directions in the engine: a holotable on the bridge, an Elite-style star chart, a tactical sensor sweep and a point-cloud orrery. The sensor sweep had nice thin line decals. I took the holotable, stole those decals, and got a theme park ride, with routes swooping up and down all over the table. I flattened them into mostly straight legs with soft bends. Then I cut the default view down to where you are and where you can go next, plus a marker for your contract.</p>
+<p>Zoom levels came next, then a detail view of the site you're in. The asteroid field looked right almost immediately. The ion storm took longer. It looked like a hurricane on the weather channel, a swirl of wisps on a turning disc, and the patrol loop beside it was a circle with three arrows. I wanted storm clouds, so I built a volumetric cloud bank with lightning inside.</p>
+<p>I kept getting unscanned space wrong. First try was a station silhouette under a dome with a rotating sweep line, and nothing about it said "unknown". One of the next options was a ghost question mark, which I turned down fast. The version I kept is a faint sparkle with random ripples running through it, like TV static.</p>
+<img src="media/15-scan-or-scrap/scan-fog.jpg" alt="Two holotable close-ups labelled NO SCAN: a dense field of white points, then a softer band with sparse sparkles" loading="lazy">
+<p class="cap"><i>Too busy, then right.</i></p>
+<p>My favourite bit is the mid-zoom route, where the branches spread across the table in a diamond pattern. After seeing it I added another rule. Once you commit to a jump, your path stays solid and every branch you skipped goes dotted with an X through it. You can't go back, and the table rubs it in a little.</p>
+<h2>Playing it felt like a phone game</h2>
+<p>Between runs you keep your AI core, like the central computer in Void Crew, and nothing else. Credits, ore, ships and outfitting all vanish when the run ends. Whatever you grew in the core stays, and that's where your blueprints live.</p>
+<p>Blueprints exist because the loop played like a mobile game and I couldn't stand it, so I bolted on a fabrication loop. Scan a part to learn it, then print it from salvage. The first version wanted two scans per blueprint and had rarity tiers. It also turned a damaged part into a weaker blueprint. That was a lot of rules for one bolt-on, and the shipbreak and boarding prototypes both ran on it anyway.</p>
+<h2>Bring it back to scan</h2>
+<p>Then I wrote a note while staring at a wreck. We need to mark the parts you've never seen. At the start of a run, that's every part. Chop one off for resources or drag it home for the scanner. Pick.</p>
+<p>So every part family starts UNKNOWN. In flight it gets a small hairline triangle inside a bigger one, and its name comes out garbled, with at least a third of the letters swapped for symbols. The symbols re-roll slowly. Re-rolling every frame would be a strobe, and I can't look at strobes. The callout underneath tells you to bring it back to scan.</p>
+<img src="media/15-scan-or-scrap/unknown.jpg" alt="A wreck with small triangle glyphs on several parts, and a callout reading UNKNOWN - bring it back to scan above a garbled part name" loading="lazy">
+<p class="cap"><i>The name stays garbage until you've scanned one.</i></p>
+<p>At the drop ring, each delivered part is a choice. Scrap it and you get ore right away, half its build cost scaled by its condition, plus a flat 20 credits toward the quota. Scan it and the scanner takes it apart to read it, so there's nothing left to scrap. If a wreck has two of the same unknown part, you scrap one and scan the other.</p>
+<p>The design doc said one specimen per blueprint, with the part's condition setting the blueprint's grade. I read it back and didn't believe it. If a scan breaks a part down to its molecules, a beaten-up part doesn't have enough molecules left to read. Now a pristine part teaches you the blueprint in one scan and a damaged one takes two. A part that's mostly holes takes three.</p>
+<p>You can still bolt an unknown part onto your ship. It does nothing. The shipyard flags it as an INCOMPATIBLE MODULE because your systems have no idea how to wire it.</p>
+<img src="media/15-scan-or-scrap/incompatible.jpg" alt="The shipyard with an unknown flak battery fitted, flagged as an incompatible module in the part card and the flight checks" loading="lazy">
+<p class="cap"><i>Bolted on. Won't fire.</i></p>
+<p>Dying wipes every blueprint you learned since your last backup. Backup stations show up on the sector map, and late in a run I'll take a detour for one.</p>
+<p>Right now a delivered part counts as one scan at its condition and also goes into the hold, so I walk away with the blueprint and the scrap. I've been playing it like that for a while and it's lovely. Somebody has to take it away, and it's going to be me.</p><nav><a href="14-sheet-metal.html">&larr; Pressed vinyl flooring, in space</a><a href="index.html">All posts</a><a href="16-the-gpu-was-idle.html">Paying for a 5090 to watch it nap &rarr;</a></nav></main></body></html>

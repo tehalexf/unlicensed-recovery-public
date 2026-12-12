@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rectangles with bumps</title><style>
+html{color-scheme:dark}
+body{background:#15171c;color:#dde1e8;font:18px/1.65 system-ui,"Segoe UI",sans-serif;margin:0}
+main{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+a{color:#f0b35a} a:visited{color:#d9a55a}
+h1,h2,h3{color:#fff;line-height:1.25} h1{font-size:32px;margin-bottom:6px} h2{margin-top:38px}
+p.dek{color:#b9c0cc;font-size:19px;margin-top:0}
+img,video{max-width:100%;height:auto;border-radius:6px;display:block;margin:18px auto 6px;background:#000}
+p.cap{color:#9aa3b2;font-size:15px;text-align:center;margin-top:0}
+table{border-collapse:collapse;margin:12px 0;font-size:16px} td,th{border:1px solid #3a3f4a;padding:5px 9px}
+code{background:#262a33;padding:1px 5px;border-radius:4px;font-size:.9em}
+blockquote{border-left:3px solid #f0b35a;margin:10px 0;padding:2px 14px;color:#b9c0cc}
+nav{display:flex;justify-content:space-between;gap:16px;margin:18px 0;font-size:15px}
+.card{background:#1c1f26;border:1px solid #2c313b;border-radius:8px;padding:12px 16px;margin:10px 0}
+.card .hook{color:#9aa3b2;font-size:16px}
+footer{color:#6f7786;font-size:14px;margin-top:40px}
+*{animation:none!important;transition:none!important}
+</style></head><body><main><nav><a href="02-ab-lab.html">&larr; Moving a couch with a dog in the house</a><a href="index.html">All posts</a><a href="04-baked-potatoes.html">Potato, potato &rarr;</a></nav><h1>Rectangles with bumps</h1>
+<p class="dek"><i>A fighter and a pirate junker shouldn't have the same outline. Mine did.</i></p>
+<p>The 2 m grid had a problem, and once I'd seen it I couldn't stop seeing it. A fighter was a rectangle with bumps. A hauler was a bigger rectangle with bumps. The pirate junker was supposed to look like someone had welded it together in a ditch, and it was a rectangle with slightly messier bumps. I added wedge pieces and trim, and all that did was make the rectangles neater.</p>
+<p>So before touching any code I wrote down what I actually wanted. Some curves. Lines that aren't always straight. Sleek ships parked next to scrapyard junk. Something like the Spore editor, with real attachment points. Parts that come premade and already look good, because I don't want players sculpting meshes and I really don't want to sculpt them myself.</p>
+<p>The annoying list was the other one: everything the grid already did well that I couldn't lose. Per-part damage. Ships splitting into drifting pieces. Tractor physics, procedural derelicts, and a sim that stays deterministic so co-op is still possible one day.</p>
+<h2>A delta cookie with notches</h2>
+<p>I drew three ways of building a ship as offline renders. Each one had to produce the same sleek fighter, junker and capital ship.</p>
+<p>Spine and skin made a hull out of a lofted surface along a spine you can bend, and every other part snaps anywhere on that skin. Socket kitbash made a ship out of a graph of curved premade parts (hull, cockpit, wing, engine, truss) joined at typed attachment points. The hybrid was the cautious one. It kept a hidden 2 m grid for the simulation, wrapped a smooth skin around it and bolted parts on top.</p>
+<img src="media/03-squares-to-sockets/three-concepts.jpg" alt="Sleek and junker ships from the three construction concepts" loading="lazy">
+<p class="cap"><i>Fighters on top, junkers underneath. The one on the right is still a grid, and you can tell.</i></p>
+<p>I scored them on seven things, from top-down appeal down to determinism. The hybrid was the safest for the sim, and I was rooting for it for exactly that reason. Then I looked at its fighter. It was a flat delta cookie with the grid notches still showing along the edges, and the skin panels looked like cracked bathroom tiles. From the side it was stacked extrusions with a flat underside. I had built the grid again and painted it.</p>
+<p>Spine and skin had the nicest hulls by a mile. Crescent wings, an ogive nose. Then its junker showed up as one bent tube with things glued to it, which is a sad thing to call a junker.</p>
+<p>Socket kitbash won most of the rest. Its junker had trusses, an off-axis booster, a wing salvaged from some other ship and a ball pod hanging off one side, and it said "junk" from across the screen. Its capital ship had a broken habitat ring that I still think is the best image in the whole set. Every part is a shared mesh, so the GPU can instance all of it. The kitbash ships came in at 17k to 45k triangles and the lofted ones at 44k to 121k. I didn't expect the gap to be that big.</p>
+<h2>Superglue loses</h2>
+<p>Scores on paper are cheap. I built the two front-runners as playable builders, with the game's real lighting and combat and a button to launch the ship and fly it.</p>
+<p>The surface-snap builder gave you a hull spine (nose, S/M/L sections, stern) and then let you put anything anywhere. It cast a ray into the mesh, lined the part up with the surface normal, and you could stack parts on parts on parts. The socket builder only let a part go where a matching socket glowed. Hull sections came in S, M and L, rotation snapped in 15 degree steps, and mirror mode dropped a twin on the other side.</p>
+<img src="media/03-squares-to-sockets/two-builders.jpg" alt="The surface-snap and socket-snap prototype builders side by side" loading="lazy">
+<p class="cap"><i>Surface snap lets you pile anything on anything. The socket builder only lights up where a part fits.</i></p>
+<p>Surface snap felt freer while I was building. Then I wanted to blow a ship up. Breakup has to know what each part is attached to, and when anything can touch anything there's no clean answer. A wing touching a tank touching a hull touching the same wing.</p>
+<p>The example ship in the socket builder weighed 36.9 tonnes and had 16 parts and 15 bonds. One fewer bond than parts makes it a tree. Every part has exactly one parent, and the joint between them is a bond with its own hit points. The flood fill from the first build still worked. It just walks bonds now instead of grid neighbours. You can shoot a fuel tank off at its joint instead of grinding through it cell by cell, which feels a lot better.</p>
+<p>Sockets also handed me determinism for free. Poses come from walking the tree with integer steps and a lookup table, so every machine builds the same ship down to the millimetre.</p>
+<p>I kept surface snap for scrap. Scrap pieces have no sockets, and you can weld them onto any hull surface as makeshift armour, which is how a junker gets its look. Welds are weaker on purpose. A small socket bond has 150 HP and a large one has 600. A scrap weld gets 80.</p>
+<h2>One grey sheet</h2>
+<p>Once the rules were settled I built the first real parts library, 69 premade parts. There were three hull families (sleek, drum and heavy) with matching socket faces so they join flush. Then cockpits, swept and delta wings, nacelles, four kinds of drive, turrets, tractors, cargo, radiators, trusses, eight scrap pieces and a handful of alien parts. Eighteen had damaged variants. I assembled six demo ships from them, including an alien hunter and a capital derelict that spawns with fragments drifting off it.</p>
+<p>They looked flat. The panels were painted shapes on smooth tubes, and from gameplay distance the fighter was one grey sheet with a cockpit on it. I had just finished 69 parts and did not want to hear that.</p>
+<p>I went back anyway and re-authored the hull families with real relief: raised dorsal strakes, recessed panels, chines, mount wells, louvres, hatches. Each hull section got three panel layouts so neighbours don't repeat. Wings got thickness at the root and flap nodes, and the engines picked up cowls and gimbal rams while I was in there. Damage became directional too, so a hull torn open from the front looks different from one torn open from behind.</p>
+<img src="media/03-squares-to-sockets/relief-pass.jpg" alt="The fighter before and after the relief pass" loading="lazy">
+<p class="cap"><i>Before the relief pass, then after it, with strakes and vents cut into the hull.</i></p>
+<h2>A reactor nobody can see</h2>
+<p>This one took longer than it had any right to. Breaking a ship in half raised a question I'd dodged, which is which half counts as the player.</p>
+<p>On the grid it was whichever piece had the core cell. In the first part graph the cockpit doubled as the core, so the ship was wherever the pilot happened to be sitting. The code was fine with that. I wasn't, because nothing on screen told you which part mattered.</p>
+<p>I added a dedicated reactor core part that sits inside the hull. Every ship has exactly one, and the tree roots at it. If an island loses its path to the core, it's debris. If the core dies, you die.</p>
+<p>The same rule decides what comes with you when you yank a part off a ship in the shipyard. Those parts have to land somewhere. By then the shipyard had climbed out of its black void and onto a hangar floor, so at least there was a floor for them to land on.</p><nav><a href="02-ab-lab.html">&larr; Moving a couch with a dog in the house</a><a href="index.html">All posts</a><a href="04-baked-potatoes.html">Potato, potato &rarr;</a></nav></main></body></html>

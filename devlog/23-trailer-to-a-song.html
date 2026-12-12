@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The alien ship has rhythm</title><style>
+html{color-scheme:dark}
+body{background:#15171c;color:#dde1e8;font:18px/1.65 system-ui,"Segoe UI",sans-serif;margin:0}
+main{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+a{color:#f0b35a} a:visited{color:#d9a55a}
+h1,h2,h3{color:#fff;line-height:1.25} h1{font-size:32px;margin-bottom:6px} h2{margin-top:38px}
+p.dek{color:#b9c0cc;font-size:19px;margin-top:0}
+img,video{max-width:100%;height:auto;border-radius:6px;display:block;margin:18px auto 6px;background:#000}
+p.cap{color:#9aa3b2;font-size:15px;text-align:center;margin-top:0}
+table{border-collapse:collapse;margin:12px 0;font-size:16px} td,th{border:1px solid #3a3f4a;padding:5px 9px}
+code{background:#262a33;padding:1px 5px;border-radius:4px;font-size:.9em}
+blockquote{border-left:3px solid #f0b35a;margin:10px 0;padding:2px 14px;color:#b9c0cc}
+nav{display:flex;justify-content:space-between;gap:16px;margin:18px 0;font-size:15px}
+.card{background:#1c1f26;border:1px solid #2c313b;border-radius:8px;padding:12px 16px;margin:10px 0}
+.card .hook{color:#9aa3b2;font-size:16px}
+footer{color:#6f7786;font-size:14px;margin-top:40px}
+*{animation:none!important;transition:none!important}
+</style></head><body><main><nav><a href="22-snakes-and-camels.html">&larr; You&#x27;re a camel</a><a href="index.html">All posts</a><a href="24-shipping-silent.html">Please stop beeping &rarr;</a></nav><h1>The alien ship has rhythm</h1>
+<p class="dek"><i>An alien ship that hits things on the beat, and a finger that doesn't.</i></p>
+<p>The first version of the trailer ran 59.3 seconds and wasn't cut to anything. I'd written a script and staged it in the game, and after one round of notes it kept growing. First a docking sequence, then a walk through the ship. Then a 3D dogfight, and an ending where the ship jumps away and the camera stays behind in the debris. Every bit of it was real, and the whole thing was too long.</p>
+<p>The trailer lives inside the game as a scripted scenario. It renders offscreen at 60 fps, one frame at a time, from its own shot cameras and a table of shots. Every explosion is the game's own destruction code blowing real parts off. That makes it slow to change and very exact. I didn't care about exact until I had a song.</p>
+<h2>Blaming my finger</h2>
+<p>The song is mine, so I could write notes on it, like where the big drop lands and where the key changes. One note just says "exaggerated thirds" leading into the finale. The clips here are silent, so you'll have to take my word that it's good.</p>
+<p>It runs at 108.8 BPM. At 60 fps that's 33 frames per beat and 132 per bar, steady enough to treat as a grid. When I lined my hand-tapped markers up against the tracked beats, every one of them was late, by anything from 0 to 110 ms. That's my finger. I stopped trusting it and cut on the tracked beat.</p>
+<p>The second cut was 44.8 seconds and 19 shots, and I wrote some rules down for it. Cuts only land on beats. A section downbeat is where the scale changes, inside to outside or close to wide, and the beats in between move the action along. The song's dotted thirds are three hits 0.41 s apart. I stage those as events inside one shot, because three cuts that close on bright explosions would be a strobe, and I'm flash-sensitive. Any light event swells over at least a quarter of a second and fades over at least half a second. And when the music holds, the picture holds. The biggest drop gets one long shot.</p>
+<p>A hunter misses my ship and slams into a fuel cluster on the wreck, and three blasts go off on the three thirds. It's one dolly shot with no cuts. The first time I watched it, I said I loved how the alien ship crashed into things in time to the music. I still do.</p>
+<video preload="metadata" src="media/23-trailer-to-a-song/chain-and-drop.mp4" controls muted loop playsinline></video>
+<p class="cap"><i>The hunter does the editing here.</i></p>
+<h2>Nobody else move</h2>
+<p>In the next round of notes I wanted one dogfight shot to start half a second earlier and the shot after it to start half a second later. I also wrote, firmly, that nothing else should move.</p>
+<p>Everything in the next shot moved. Its hits were stored relative to the shot's first frame, so they rode along with the cut and landed half a second off the beat. Events sit on absolute song frames now and get converted per shot at runtime.</p>
+<p>That "firmly" also got me a lock. The timing tool compares every cut and event against the approved version and fails if anything drifted without a note naming which bit of my feedback moved it. I'd rather not find out about half a second of drift by watching the trailer.</p>
+<p>Nudging things by half a second meant a rebuild for every number, and I got bored of that fast. So the installed trailer reads a small timings file, one line per shot with in and out times in song seconds. Press T and it reloads and replays the current shot, with a caption saying what moved.</p>
+<p>Some cuts were still a frame late. In a normal video nobody would notice, but in a beat-locked edit I did. The edit clock had been adding up 1/60 s steps in 32-bit floats. It counts whole frames now.</p>
+<h2>It looked like a flower</h2>
+<p>Over nine versions, most of my notes weren't about timing at all. The hyperspace drop-out looked like a flower, and I wanted blobby tentacle arms with a faint ghostly outline. The barrel roll in the dogfight made me dizzy, so it became a much slower bank into the roll, with the camera tied to the ship the way the game's own camera is.</p>
+<p>A few notes were about timing. One cut per beat was too much, so the minimum became every two beats, which means no shot is shorter than about 1.1 s. Later I asked for roughly equal segments that weren't so short, with double the time on the approach to the wreck. That version dropped to 17 shots and lost a whole break-apart shot to make room. I liked that shot.</p>
+<img src="media/23-trailer-to-a-song/early-vs-late.jpg" alt="Four shots from an early cut next to the same four moments in the latest one" loading="lazy">
+<p class="cap"><i>The hangar and the tendril drop-out got rebuilt in between, and things actually break apart now. The early cut is on top.</i></p>
+<p>The last real bug lasted one frame. At the second big drop, the cut from the hangar into hyperspace showed a near-black frame with a stray rectangle of hyperspace streaks floating in it. Mean brightness across three frames went 42.7, 3.6, 29.2. A 3.6 is basically black, wedged between two normal frames, which is exactly the kind of blink I can't look at.</p>
+<p>The camera was in the right place. Its children weren't. The trailer set the camera's transform after the engine had already placed that camera's child objects for the frame, so the portal quad, which is supposed to cover the whole screen, was still following the previous frame's camera, and on a cut that camera was back in the hangar. The children take their transforms from the new camera now. I also gave the cut into hyperspace a short dip toward dark before the streaks come up, mostly for my own nerves.</p>
+<h2>The stars leave early</h2>
+<p>The ending barely changed. The ship spools up and streaks off to the right, stretched thin by the jump. The camera stays put in the drifting debris until the title fades in on the song's title note at 39.8 s.</p>
+<p>At that same moment the star background vanishes and leaves only the debris. That started out as a side effect, and I complained about it. A few notes later I'd changed my mind, and I asked for it to happen on the exact frame the title appears.</p>
+<video preload="metadata" src="media/23-trailer-to-a-song/jump-and-title.mp4" controls muted loop playsinline></video>
+<p class="cap"><i>Watch the stars at 39.8 s.</i></p>
+<p>Early in the trailer there's a hard cut between two hangar shots that jumps +55% in brightness in one frame. It's the biggest step left anywhere in the cut. My flash check only looks inside shots, so it waves this through. I squint at it every time.</p><nav><a href="22-snakes-and-camels.html">&larr; You&#x27;re a camel</a><a href="index.html">All posts</a><a href="24-shipping-silent.html">Please stop beeping &rarr;</a></nav></main></body></html>

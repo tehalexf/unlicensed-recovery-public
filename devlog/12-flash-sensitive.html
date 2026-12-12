@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Please stop blinking at me</title><style>
+html{color-scheme:dark}
+body{background:#15171c;color:#dde1e8;font:18px/1.65 system-ui,"Segoe UI",sans-serif;margin:0}
+main{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+a{color:#f0b35a} a:visited{color:#d9a55a}
+h1,h2,h3{color:#fff;line-height:1.25} h1{font-size:32px;margin-bottom:6px} h2{margin-top:38px}
+p.dek{color:#b9c0cc;font-size:19px;margin-top:0}
+img,video{max-width:100%;height:auto;border-radius:6px;display:block;margin:18px auto 6px;background:#000}
+p.cap{color:#9aa3b2;font-size:15px;text-align:center;margin-top:0}
+table{border-collapse:collapse;margin:12px 0;font-size:16px} td,th{border:1px solid #3a3f4a;padding:5px 9px}
+code{background:#262a33;padding:1px 5px;border-radius:4px;font-size:.9em}
+blockquote{border-left:3px solid #f0b35a;margin:10px 0;padding:2px 14px;color:#b9c0cc}
+nav{display:flex;justify-content:space-between;gap:16px;margin:18px 0;font-size:15px}
+.card{background:#1c1f26;border:1px solid #2c313b;border-radius:8px;padding:12px 16px;margin:10px 0}
+.card .hook{color:#9aa3b2;font-size:16px}
+footer{color:#6f7786;font-size:14px;margin-top:40px}
+*{animation:none!important;transition:none!important}
+</style></head><body><main><nav><a href="11-seven-tractor-beams.html">&larr; A harpoon, eventually</a><a href="index.html">All posts</a><a href="13-greebles.html">Resistors on a spaceship &rarr;</a></nav><h1>Please stop blinking at me</h1>
+<p class="dek"><i>Strobing screens make me feel sick, and tuning an effect means watching it forty times in a row.</i></p>
+<p>The boarding prototype put you in first person inside a docked ship. The first time I ran it in a real window, the view pumped between two zoom levels every frame. I looked away from the monitor and closed the game. Then I checked my screenshots, and every one of them looked fine.</p>
+<p>I'm sensitive to flashing light. It isn't dramatic. A strobe or a sudden white frame makes me want to look somewhere else. So nothing on screen flashes, and that includes the trailer and every video on this blog.</p>
+<h2>Thirty-nine and zero</h2>
+<p>The zoom pumping came from two camera systems that were both writing the field of view. One belonged to the top-down game and one to the boarding view, and the engine ran them in a different order on alternating frames. My screenshot harness happened to schedule them the same way every time. So every still showed a nice steady view while the actual game strobed.</p>
+<p>I gave each camera one owner and the pumping stopped. But I'd only found it because I happened to open a window, and I'd like to open fewer windows that might flash at me. So I wrote <code>flicker.py</code>. It reads a captured frame sequence and looks at every three frames in a row. If A and B are very different, B and C are very different, and A and C are nearly identical, then the picture went somewhere and came back. That's a flash. More than two of those and the capture fails.</p>
+<p>The broken boarding capture had 39. The fixed one had 0. Very satisfying.</p>
+<p>While I was in there I added more tripwires. More than six huge frame-to-frame jumps in a row fails the capture, because one jump is a cut and a run of them is a strobe. So does mean brightness rising more than 60 grey levels in one frame. There's also a local one for when a quarter of the screen brightens by 100 levels at once, even if the average barely moves.</p>
+<h2>Four tanks, one frame</h2>
+<p>Then <code>flicker.py</code> happily passed an early trailer cut that I would not have wanted to sit through. A fuel tank explosion more than doubled the frame's mean brightness in one step. In a dogfight shot, tracers crossing the lens made four brightness pulses a second. Neither one went somewhere and came back, and neither crossed 60 levels, so the gate shrugged.</p>
+<p>The second check, <code>luma_delta.py</code>, only cares about mean brightness over time. A clip fails if one frame is more than 12% brighter than the one before, or if any tenth of a second brightens by more than 50%. It also counts pulses, and more than three starting inside one second is a fail. Rises are measured against a floor of 20 grey levels, so a fade up from black doesn't count.</p>
+<img src="media/12-flash-sensitive/explosion-attack.jpg" alt="Trailer explosion frames before and after the soft-attack fix, with mean brightness per frame" loading="lazy">
+<p class="cap"><i>Before, all four tanks go up together and the frame jumps from 11 to 44. After, they take turns and the brightness climbs over twelve frames.</i></p>
+<p>Most of the explosion work went into the attack, and the worst one-frame rise in the shot is now about 10%. The four tanks go off 5 frames apart, and blast cores and fire lobes fade in over a few frames instead of starting at full heat. Dying parts used to turn white-hot for a single frame. That's gone too. The shot still reads as a big explosion, one that takes a fifth of a second to arrive.</p>
+<h2>Goodbye, white punch</h2>
+<p>Some things I liked didn't make it.</p>
+<p>I had an ink-drain hyperspace transition, a rotating spiral of high-contrast arms. Rotating spirals are a known discomfort pattern and dimming them doesn't help, so I deleted it before anyone else saw it. Mildly heartbreaking.</p>
+<p>The trailer song has fast dotted thirds, three hits 0.41 s apart. Cutting on them would put three cuts in a bit over a second on bright explosions, which is a strobe with a soundtrack. So the hits inside a bar became events inside one shot, and cuts only land on beats.</p>
+<p>Blinking lights became slow pulses. Each one takes a second or longer and only dips a little instead of going fully off. The station's gate holograms had a glitch that dipped them 40% for three frames at random. Now it only runs when a hologram has a flicker amount set, and the trailer sets that to zero everywhere.</p>
+<p>The white punch when you drop out of hyperspace went from 0.45 to 0.25, and then I removed it completely. The in-game launch used to hard cut from the tunnel to the arrival framing, which was a +53% brightness step in a tenth of a second. Now the camera blends between the two over 1.3 s and the worst step is +4%.</p>
+<video preload="metadata" src="media/12-flash-sensitive/launch-handover.mp4" controls muted loop playsinline></video>
+<p class="cap"><i>The ship comes out of the tunnel's vanishing point while the camera blends. This used to be a hard cut.</i></p>
+<p>The jump-in took two tries with the portal shader. On the first one the hole swept past the camera a little too fast and hit +53% in a tenth of a second, so it was rejected. I grew the hole earlier and more evenly and started the brightness ramp a bit later, which got it down to +43%. I can barely tell the two apart on my monitor, and I'm the person this whole thing is for.</p>
+<img src="media/12-flash-sensitive/luma-gate.jpg" alt="Mean brightness per frame and rise over 0.1 s for a rejected and a shipped version of the jump-in" loading="lazy">
+<p class="cap"><i>Top, mean brightness through the jump-in. Bottom, the rise over each tenth of a second. The first try pokes over the 50% line.</i></p>
+<h2>Sunglasses not required</h2>
+<p>Both checks run in the build gate and on every clip in these posts, including the ones I only make for myself. The script that makes blog videos deletes the file if either check fails. When a span fails, I pick a calmer span or a slow-motion source. I've been tempted to loosen the thresholds more than once and haven't.</p>
+<p>I mark up clips on a single HTML page that has frame numbers and lets me draw over a paused frame. Nothing on it animates or fades. Markup is hidden while a clip plays. Otherwise a note on a paused frame would pop up for exactly one frame during playback, and that's a flash I drew myself.</p>
+<p>The weapons gallery still fails. In the wide tour, the flak lane washes the target hull about 20% brighter on every hit, five hits a second. That breaks the pulse rule. I could slow the flak down or dim the hull, and I don't like either one.</p><nav><a href="11-seven-tractor-beams.html">&larr; A harpoon, eventually</a><a href="index.html">All posts</a><a href="13-greebles.html">Resistors on a spaceship &rarr;</a></nav></main></body></html>

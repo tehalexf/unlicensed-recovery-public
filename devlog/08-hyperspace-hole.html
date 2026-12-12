@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poking a finger through space</title><style>
+html{color-scheme:dark}
+body{background:#15171c;color:#dde1e8;font:18px/1.65 system-ui,"Segoe UI",sans-serif;margin:0}
+main{max-width:820px;margin:0 auto;padding:28px 22px 80px}
+a{color:#f0b35a} a:visited{color:#d9a55a}
+h1,h2,h3{color:#fff;line-height:1.25} h1{font-size:32px;margin-bottom:6px} h2{margin-top:38px}
+p.dek{color:#b9c0cc;font-size:19px;margin-top:0}
+img,video{max-width:100%;height:auto;border-radius:6px;display:block;margin:18px auto 6px;background:#000}
+p.cap{color:#9aa3b2;font-size:15px;text-align:center;margin-top:0}
+table{border-collapse:collapse;margin:12px 0;font-size:16px} td,th{border:1px solid #3a3f4a;padding:5px 9px}
+code{background:#262a33;padding:1px 5px;border-radius:4px;font-size:.9em}
+blockquote{border-left:3px solid #f0b35a;margin:10px 0;padding:2px 14px;color:#b9c0cc}
+nav{display:flex;justify-content:space-between;gap:16px;margin:18px 0;font-size:15px}
+.card{background:#1c1f26;border:1px solid #2c313b;border-radius:8px;padding:12px 16px;margin:10px 0}
+.card .hook{color:#9aa3b2;font-size:16px}
+footer{color:#6f7786;font-size:14px;margin-top:40px}
+*{animation:none!important;transition:none!important}
+</style></head><body><main><nav><a href="07-things-that-go-bang.html">&larr; Squinting at my own explosions</a><a href="index.html">All posts</a><a href="09-the-black-point.html">The 0.024 I never typed &rarr;</a></nav><h1>Poking a finger through space</h1>
+<p class="dek"><i>The jump to hyperspace kept leaking, and I kept patching it.</i></p>
+<p>I've redone the hyperspace jump more times than anything else in the game. It comes to about a dozen passes if you count the menu loop and the in-game launch separately. I do count them separately, because each one was bad in its own way.</p>
+<h2>Paint on the windscreen</h2>
+<p>The first version was a picture swap. Hyperspace was a tunnel shader on a quad in front of the camera, and arriving somewhere meant washing that paint off to show the station behind it. It was cheap, and it helped with loading, because the station could load behind the paint while it covered the screen. The boot screen used the same trick. It kept the paint up until the render pipelines had settled, then dissolved it.</p>
+<p>Leaving looked worse. The ship spooled up, stretched a little, and the tunnel replaced the world. Speed streaks appeared before any distortion did, so for a moment there were warp lines painted over normal space with nothing to explain them. The spool glow also had a bright core, and bloom blew it up into a white orb parked right on top of the ship. I was staring at a lightbulb instead of my ship.</p>
+<img src="media/08-hyperspace-hole/spool-orb.jpg" alt="The early jump-out with a large white spool orb over the ship, next to the pass with a small dim core" loading="lazy">
+<p class="cap"><i>The orb, and the pass after it. Now the core is small and dim, aft of the engines, and the streaks stay in a bubble around the hull.</i></p>
+<p>The next pass shrank the core to barely over 1.0 in HDR. It also held the streaks back until the lens warp started, within about 2.6 ship radii of the hull. I softened the flash on the drop out of hyperspace too, from 0.45 to 0.25. That was better, but it was still a picture swap with blur on it.</p>
+<h2>No rings allowed</h2>
+<p>When I sat down to do it properly I wrote myself a brief. Normal space and hyperspace are separate worlds, and you shouldn't see one leak into the other unless something actually connects them, like a portal. I also wanted the jump to feel like a rough stop with time folded apart, and I banned perfect rings radiating outward, because every cheap warp effect has them and 3D space doesn't look like that.</p>
+<p>The first thing I tried was a tendril portal. Curved tendrils with bulb tips whip out from behind the ship, and bubbles bud along them and merge until hyperspace fills the frame. Next to it I built a tear-and-peel, which rips the hyperspace skin along the flight path and rolls the halves away, and a shatter that sends panes of a glass shell tumbling past the tail.</p>
+<img src="media/08-hyperspace-hole/variants.jpg" alt="Contact sheet of the portal variants jumping in and dropping out" loading="lazy">
+<p class="cap"><i>From the menu camera, in and out.</i></p>
+<p>Two others never made it onto the sheet. An origami fold came out as a flat rectangular window, basically a UI panel with ambitions. An ink drain had a round outline, which was exactly the ring I'd banned, so I gave it spiral arms rotating into the middle. Then I remembered that a rotating high-contrast spiral is a known visual-discomfort pattern, and I'm flash-sensitive. I deleted it.</p>
+<p>Watching those, I kept noticing the speed lines. They still showed up before anything else happened. From then on, hyperspace only got drawn inside the mask. Outside it, normal space stays plain.</p>
+<h2>Clingfilm</h2>
+<p>I wanted one more idea on the table. The ship's nose pokes into spacetime like a finger into clingfilm, the film stretches and tears, and hyperspace pours out of the hole. From a three-quarter view the hole had to read as a real 3D shape, with the tunnel seen through it like looking down a pipe.</p>
+<p>It's a ray-traced membrane on a quad just past the near plane. It reads the scene's depth and colour, so it can bend what's behind it without ever covering the ship. A Sandevistan-style echo trail grows behind the ship during the lead-up. I made four sub-variants. The one with a linear pour filled the chase view in 0.2 s, and mean brightness jumped about 50% in a tenth of a second. That makes me wince. Easing the growth fixed it.</p>
+<p>I ended up with a blend of two clingfilm variants for jumping in, and the tendril portal, untouched, for dropping out. The tendrils were perfect for exits. The jump-in still bugged me, though. Timing was fiddly, since the puncture had to land on the exact frame the echo trail hit full length, with no dead time, and the hole had to grow out of it instead of popping in as a second shape. The snap after the tear bothered me more. The ship seemed to move at the film's speed, when it should push against something for a moment and then go boing.</p>
+<h2>Boing, in slow motion</h2>
+<p>So I built four velocity profiles with a spring release, plus a camera that follows on a critically damped spring. SPRING had 0.60 s of tension, a 0.14 s release and 12% overshoot. BOING had 35% overshoot. IMPULSE and CATAPULT made up the rest. On a plot they look properly different.</p>
+<img src="media/08-hyperspace-hole/slingshot-curves.jpg" alt="Velocity, acceleration, camera lag and position for the four slingshot profiles" loading="lazy">
+<p class="cap"><i>The four profiles, plotted.</i></p>
+<p>On screen I couldn't tell them apart, even in slow motion. What I could see, every time, was the ship sliding backwards after it punched through. I didn't know why until I measured SPRING. The pull-back before the tear was tiny, -0.065 ship radii. After the release the ship surged almost a full radius ahead. Then the camera spent about a second dragging it back to centre, right while the hole was opening.</p>
+<p>I kept one profile and made the camera hold its lead. The pull-back is down to -0.005 radii. The ship lunges to +1.63 radii ahead and settles only to +1.35. It stays there through the opening, then drifts home over 2.8 s once hyperspace covers the frame. The world streams past at 15 radii per second instead of 11. The other three profiles are dev options now, and nobody will ever notice that they look identical.</p>
+<p>While I was in there I found a leak. The membrane was turning into hyperspace across its whole surface, and it's an infinite sheet. So a fifth of a second after the tear, faint streaks appeared all over normal space. So much for my rule. Now you only see hyperspace through the hole, and only as much as the hole has grown.</p>
+<video preload="metadata" src="media/08-hyperspace-hole/full-cycle.mp4" controls muted loop playsinline></video>
+<p class="cap"><i>Echo trail, tear, tunnel, then the tendrils on the way out.</i></p>
+<video preload="metadata" src="media/08-hyperspace-hole/tear-slowmo.mp4" controls muted loop playsinline></video>
+<p class="cap"><i>Quarter speed from behind. The film funnels ahead of the nose before it gives, and the tunnel stays inside the hole.</i></p>
+<p>The in-game launch had one more trap. Its last shot looked down the tunnel and then hard-cut to the arrival framing when the sector loaded, and brightness jumped 53% in 0.1 s. Now the camera blends from the launch view to the arrival view over 1.3 s, and the ship comes out of the vanishing point tail first. The worst frame-to-frame step is +4%.</p>
+<p>The tendril drop-out is expensive. Each pixel ray-marches about 80 steps through roughly 45 shapes, which comes to around 6 ms of GPU time on a fast card. For a second and a half on screen. Low quality halves the steps. I suspect it would look exactly the same at half resolution, and that would annoy me more than the 6 ms does.</p><nav><a href="07-things-that-go-bang.html">&larr; Squinting at my own explosions</a><a href="index.html">All posts</a><a href="09-the-black-point.html">The 0.024 I never typed &rarr;</a></nav></main></body></html>

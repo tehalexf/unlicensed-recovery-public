@@ -16,8 +16,6 @@ nav a{text-decoration:none;border:1px solid rgb(45,50,60);border-radius:14px;pad
 h3{margin:44px 0 10px;font-size:20px;border-bottom:1px solid rgb(45,50,60);
  padding-bottom:6px;color:rgb(240,200,120)}
 .box{background:rgb(24,26,31);border:1px solid rgb(38,42,50);border-radius:8px;padding:14px 16px;margin:14px 0}
-.ask{background:rgb(28,31,38);border-color:rgb(60,66,78)}
-.ask p{margin:6px 0}
 video{width:100%;display:block;background:rgb(0,0,0);border-radius:4px}
 .player{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0}
 .player audio{flex:1;min-width:260px}
@@ -32,63 +30,75 @@ td.t{font-variant-numeric:tabular-nums;color:rgb(240,200,120);white-space:nowrap
 .gallery a{display:block;line-height:0}
 .gallery img{width:100%;border-radius:4px;border:1px solid rgb(38,42,50)}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
-.cue h4{margin:0 0 4px;font-size:17px}
-.cue p{margin:4px 0}
-.cue .feel{color:rgb(140,148,160);font-size:13px}
-ul{max-width:800px;padding-left:20px}
-li{margin:3px 0}
 footer{margin-top:50px;color:rgb(120,126,136);font-size:12px}
+tr.must td{background:rgb(52,30,30)}
+tr.must td.t{color:rgb(255,150,130)}
+tr.acc td{color:rgb(160,168,180)}
+td.m{white-space:nowrap;color:rgb(255,150,130);font-weight:600}
 </style></head><body><main>
 <header><h1>Unlicensed Recovery</h1><h2>Music brief</h2></header>
-<nav><a href="#trailer">Trailer and temp track</a><a href="#ask">First job</a><a href="#look">Screenshots</a><a href="#clips">Clips</a><a href="#cues">Cue list</a><a href="#practical">Deliverables and contact</a><a href="../">Foley reference</a></nav>
+<nav><a href="#trailer">Trailer</a><a href="#temp">Temp track</a><a href="#timing">Timing</a><a href="#look">Screenshots</a><a href="#clips">Clips</a><a href="../">Foley reference</a></nav>
 
-<p>Unlicensed Recovery is a space salvage game. You fly a small, worn-out work ship out to wrecks and rocks,
-send drones to dig and cut, latch cargo pods with a tether beam and tow them home, then jump out through hyperspace
-before anyone shows up to take it off you. Most of the time it is quiet, careful work in the dark. Now and then a
-pirate drops into the sector and it stops being quiet.</p>
-<p>The game is an early prototype from a small indie team. Everything on this page is captured from the
-game engine itself, and all of it is still changing. We're looking for a composer to write the soundtrack with us,
-starting with one trailer track and growing into the full set of game cues listed below.</p>
+<p>Unlicensed Recovery is a space salvage game. The player flies a small work ship out to wrecks and asteroids,
+sends drones to dig and cut, tows cargo pods and salvaged parts on a tether beam, and jumps out through hyperspace.
+Hostile ships can arrive in the sector during a job.</p>
+<p>The game is an early prototype from a small indie team. Everything on this page is captured from the game
+engine and is still changing. We are looking for a composer for the trailer and the game.</p>
 
-<h3 id="trailer">The trailer and its temp track</h3>
+<h3 id="trailer">Trailer</h3>
 <div class="box">
 <video src="media/trailer.mp4" controls preload="metadata" poster="media/03-hangar.jpg"></video>
-<p class="cap">Current trailer cut (45 s), with the temp track. Work in progress footage.</p>
+<p class="cap">Current trailer cut, 45 s, with the temp track. Work in progress footage.</p>
+</div>
+
+<h3 id="temp">Temp track</h3>
+<div class="box">
 <div class="player">
 <audio src="media/original.mp3" controls preload="none"></audio>
 <a class="btn" href="media/original.mp3" download="unlicensed-recovery-temp-track.mp3">Download the temp track (MP3)</a>
 </div>
-<p class="cap">This is the temp track the trailer is cut to. It is here as a reference for tone and structure. It is not the final music.</p>
+<p>The temp track was made with AI. We used it as a starting point to cut the trailer, but we want the music composed
+by a person, so it is a reference for structure and timing only and will be replaced.</p>
+<p>Length 44.8 s, about 108.8 BPM.</p>
 </div>
 
-<h3 id="ask">The first job: re-compose the trailer track</h3>
-<div class="box ask">
-<p>The trailer is already edited to the temp track, so the first piece I need is a new composition that keeps the
-temp track's structure: the same length (about 45 seconds), the same tempo map, and its hits and section changes
-landing at the same moments. Every cut in the trailer sits on one of those points.</p>
-<p>Inside that frame you have room to make it your own. Change the key, the instruments and the sound design as
-much as you like, as long as it feels natural and still hits on the marks.</p>
-<p>I'd like this to be the start of a longer collaboration on the game's music (the cue list further down), not a
-one-off piece.</p>
+<h3 id="timing">Timing</h3>
+<p>What happens in the trailer at each point, and what the temp track does there. Every cut sits on a beat of the
+temp track. Rows marked &ldquo;Must hit on the beat&rdquo; are the chain reaction and the detonation: the hunter ship
+breaks apart in three explosions, then the wreck detonates. A new track needs a hit at each of those times.
+Grey rows are events inside a shot, not cuts.</p>
 <table>
-<tr><th>Time</th><th>What happens in the temp track</th></tr>
-<tr><td class="t">0:00.0</td><td>Soft synth arpeggio fades in</td></tr>
-<tr><td class="t">0:04.7</td><td>First big drop: drums come in, horns start a building melody</td></tr>
-<tr><td class="t">0:13.5</td><td>Second big drop, key change</td></tr>
-<tr><td class="t">0:18.0</td><td>Small drum drop</td></tr>
-<tr><td class="t">0:20.1</td><td>The same small drum drop again</td></tr>
-<tr><td class="t">0:22.5</td><td>Key change</td></tr>
-<tr><td class="t">0:26.7</td><td>Change of section, second verse in the same key</td></tr>
-<tr><td class="t">0:30.1</td><td>Heavy beats in threes, leading into the finale</td></tr>
-<tr><td class="t">0:31.2</td><td>Biggest drop of the track, long held notes</td></tr>
-<tr><td class="t">0:35.6</td><td>Long triumphant note begins</td></tr>
-<tr><td class="t">0:39.8</td><td>Title card appears</td></tr>
-<tr><td class="t">0:44.8</td><td>End</td></tr>
+<tr><th>Time</th><th>In the video</th><th>In the temp track</th><th></th></tr>
+<tr><td class="t">0:00.0</td><td>Start. The station bay fades in from black; the camera pans to the gate.</td><td>Soft synth arpeggio fades in.</td><td class="m"></td></tr>
+<tr><td class="t">0:04.55</td><td>Cut. The ship flies in through the gates and lands on the pad.</td><td>First big drop: drums come in, horns start a building melody.</td><td class="m"></td></tr>
+<tr><td class="t">0:09.00</td><td>Cut. The pad lowers into the hangar and the plates close over it.</td><td>Beat 16.</td><td class="m"></td></tr>
+<tr><td class="t">0:13.42</td><td>Cut. The ship comes out of hyperspace and approaches the wreck.</td><td>Second big drop, key change.</td><td class="m"></td></tr>
+<tr class="acc"><td class="t">0:14.55</td><td>In shot: the ship rolls out of its curve onto the wreck.</td><td>Beat 26.</td><td class="m"></td></tr>
+<tr><td class="t">0:15.65</td><td>Cut. Cutting laser on the container joint, then along the spine.</td><td>Beat 28.</td><td class="m"></td></tr>
+<tr class="acc"><td class="t">0:16.79</td><td>In shot: the first panel comes off its seam.</td><td>Beat 30.</td><td class="m"></td></tr>
+<tr><td class="t">0:17.87</td><td>Cut. The wreck breaks in half.</td><td>Small drum drop.</td><td class="m"></td></tr>
+<tr><td class="t">0:20.07</td><td>Cut. The reactor core is freed and towed out on the tether.</td><td>The same small drum drop again.</td><td class="m"></td></tr>
+<tr><td class="t">0:22.02</td><td>Cut. Hunter ships warp in.</td><td>Half a beat before the key change at 0:22.5.</td><td class="m"></td></tr>
+<tr><td class="t">0:24.50</td><td>Cut. Dogfight, the ship does a barrel roll. Tracer bursts at 0:24.50, 0:24.92 and 0:25.32.</td><td>Percussion fill; the bursts sit on the fill hits.</td><td class="m"></td></tr>
+<tr class="acc"><td class="t">0:26.15</td><td>In shot: an enemy drone breaks apart.</td><td>Hardest hit in the track.</td><td class="m"></td></tr>
+<tr><td class="t">0:26.69</td><td>Cut. Dogfight, reverse angle: the ship comes toward the camera with two hunters behind it.</td><td>Change of section, second verse in the same key.</td><td class="m"></td></tr>
+<tr class="must"><td class="t">0:28.90</td><td>Cut. Chain reaction shot. A hunter ship charges at the player's ship and misses.</td><td>Beat 52, start of the beats in threes.</td><td class="m">Must hit on the beat</td></tr>
+<tr class="must"><td class="t">0:29.98</td><td>First explosion: the hunter ship hits a fuel cluster and starts to break apart.</td><td>Hit 1 of 3.</td><td class="m">Must hit on the beat</td></tr>
+<tr class="must"><td class="t">0:30.40</td><td>Second explosion: a second part of the ship blows apart.</td><td>Hit 2 of 3.</td><td class="m">Must hit on the beat</td></tr>
+<tr class="must"><td class="t">0:30.80</td><td>Third explosion: the last part blows apart.</td><td>Hit 3 of 3.</td><td class="m">Must hit on the beat</td></tr>
+<tr class="must"><td class="t">0:31.10</td><td>Cut. Detonation: the wreck's reactor glow swells, the shock wave tears the wreck apart part by part, slow motion.</td><td>Biggest drop of the track, long held notes.</td><td class="m">Must hit on the beat</td></tr>
+<tr class="acc"><td class="t">0:32.23</td><td>In shot: secondary fuel burst (slow motion).</td><td>Chord change.</td><td class="m"></td></tr>
+<tr class="acc"><td class="t">0:33.30</td><td>In shot: secondary fuel burst.</td><td>Chord change.</td><td class="m"></td></tr>
+<tr class="acc"><td class="t">0:34.42</td><td>In shot: secondary fuel burst.</td><td>Chord change.</td><td class="m"></td></tr>
+<tr><td class="t">0:35.47</td><td>Cut. The ship tows the core through the debris field. From here to the end it is one continuous camera move.</td><td>Long triumphant note begins.</td><td class="m"></td></tr>
+<tr class="acc"><td class="t">0:37.64</td><td>In shot: the jump drive starts to spool. Spool steps at 0:38.05, 0:38.45 and 0:38.87.</td><td>Beat 68, dotted pickups.</td><td class="m"></td></tr>
+<tr><td class="t">0:39.80</td><td>Title “Unlicensed Recovery” appears; the ship jumps out.</td><td>Title hit.</td><td class="m"></td></tr>
+<tr><td class="t">0:42.10</td><td>“Wishlist on Steam” appears under the title.</td><td>Beat 76; the track fades out from 0:42.0.</td><td class="m"></td></tr>
+<tr><td class="t">0:44.80</td><td>End.</td><td>End.</td><td class="m"></td></tr>
 </table>
-</div>
 
-<h3 id="look">What the game looks like</h3>
-<p>Screenshots from the current build and the trailer. Click for full size.</p>
+<h3 id="look">Screenshots</h3>
+<p>From the current build and the trailer. Click for full size.</p>
 <div class="gallery">
 <a href="media/01-menu.jpg"><img src="thumbs/01-menu.jpg" alt="Title screen with the ship in hyperspace" loading="lazy"></a>
 <a href="media/02-landing-gear.jpg"><img src="thumbs/02-landing-gear.jpg" alt="Landing gear and engine on the hangar pad" loading="lazy"></a>
@@ -108,49 +118,15 @@ one-off piece.</p>
 <a href="media/16-wreckage.jpg"><img src="thumbs/16-wreckage.jpg" alt="Wreckage after a fight" loading="lazy"></a>
 </div>
 
-<h3 id="clips">Short clips</h3>
-<p>A few moments the music has to sit under. They are silent.</p>
+<h3 id="clips">Clips</h3>
+<p>Silent clips from the game.</p>
 <div class="clips">
-<div><video src="media/clip-hangar.mp4" poster="thumbs/clip-hangar.jpg" controls muted preload="metadata"></video><p class="cap">Station hangar, before launch</p></div>
-<div><video src="media/clip-excavation.mp4" poster="thumbs/clip-excavation.jpg" controls muted preload="metadata"></video><p class="cap">Digging ice out of an asteroid</p></div>
-<div><video src="media/clip-hauling.mp4" poster="thumbs/clip-hauling.jpg" controls muted preload="metadata"></video><p class="cap">Towing cargo pods on the tether</p></div>
-<div><video src="media/clip-hostiles.mp4" poster="thumbs/clip-hostiles.jpg" controls muted preload="metadata"></video><p class="cap">Hostiles enter the sector, time to leave</p></div>
-<div><video src="media/clip-combat.mp4" poster="thumbs/clip-combat.jpg" controls muted preload="metadata"></video><p class="cap">A fight in the debris</p></div>
-<div><video src="media/clip-hyperspace.mp4" poster="thumbs/clip-hyperspace.jpg" controls muted preload="metadata"></video><p class="cap">Hyperspace jump and arrival</p></div>
+<div><video src="media/clip-hangar.mp4" poster="thumbs/clip-hangar.jpg" controls muted preload="metadata"></video><p class="cap">Hangar, before launch: quiet, idle.</p></div>
+<div><video src="media/clip-excavation.mp4" poster="thumbs/clip-excavation.jpg" controls muted preload="metadata"></video><p class="cap">Asteroid excavation with drones: calm, slow, focused work.</p></div>
+<div><video src="media/clip-hauling.mp4" poster="thumbs/clip-hauling.jpg" controls muted preload="metadata"></video><p class="cap">Towing cargo pods through a debris field: steady, unhurried.</p></div>
+<div><video src="media/clip-hostiles.mp4" poster="thumbs/clip-hostiles.jpg" controls muted preload="metadata"></video><p class="cap">Hostiles in the sector, the jump drive spooling to leave: tense, urgent.</p></div>
+<div><video src="media/clip-combat.mp4" poster="thumbs/clip-combat.jpg" controls muted preload="metadata"></video><p class="cap">Combat in the debris field, explosions: loud, chaotic.</p></div>
+<div><video src="media/clip-hyperspace.mp4" poster="thumbs/clip-hyperspace.jpg" controls muted preload="metadata"></video><p class="cap">Launch from the hangar, hyperspace transit, arrival at the wreck: fast, rising.</p></div>
 </div>
-
-<h3 id="cues">Cue list for the game</h3>
-<p>This is roughly what the game needs after the trailer. The sound I have in mind as a starting point is worn
-synths, low strings and sparse percussion: working equipment that has seen a lot of use, more than a big orchestra.
-Every in-game cue has to loop without a seam and come as stems or layers, so the game can bring parts in and out
-as things change.</p>
-<div class="box cue"><h4>Menu and hangar</h4>
-<p>The ship sitting on the pad between jobs. Warm but tired, a bit lonely.</p>
-<p class="feel">Slow, around 70-85 BPM. Loop.</p></div>
-<div class="box cue"><h4>Flight and salvage ambient</h4>
-<p>The main thing you hear while working: flying out, digging, towing. Calm, low and long enough that it never gets
-tiring. Built in layers so it can rise a little when something interesting turns up, without turning into action music.</p>
-<p class="feel">Slow or free time, very low intensity. Long loop, several minutes, in layers.</p></div>
-<div class="box cue"><h4>Hostiles in sector and combat</h4>
-<p>A layer that comes in over the ambient when pirates arrive, and a fuller version once shots are fired. It
-should feel like sudden danger for someone who is not a soldier, rather than a heroic battle.</p>
-<p class="feel">Faster, around 110-130 BPM, with more percussion. Loop, as stems that sit on top of the ambient.</p></div>
-<div class="box cue"><h4>Hyperspace jump</h4>
-<p>A short build and hit for the jump itself, then a transit loop for the few seconds in hyperspace.</p>
-<p class="feel">Stinger of 2-4 s, plus a short transit loop.</p></div>
-<div class="box cue"><h4>Ship lost</h4>
-<p>A short sting for when your ship is destroyed. Heavy and final, not dramatic.</p>
-<p class="feel">One-shot, about 3-6 s.</p></div>
-<div class="box cue"><h4>Station and market</h4>
-<p>Buying, selling, fixing up the ship. A bit busier and warmer than the hangar, with people around.</p>
-<p class="feel">Medium tempo, around 90-100 BPM. Loop.</p></div>
-
-<h3 id="practical">Deliverables and contact</h3>
-<ul>
-<li>Files: WAV, 48 kHz. Loops cut to loop seamlessly, with stems or layers for each cue.</li>
-<li>Trailer track: a full mix that matches the hit points above, plus stems if you work that way.</li>
-<li>Everything shown here is a work in progress. Ships, effects and the trailer cut will keep changing.</li>
-<li>Contact: <a href="https://github.com/tehalexf/unlicensed-recovery-public/issues">open an issue on this repository</a> with a link to your work.</li>
-</ul>
 <footer>Unlicensed Recovery - music brief. All images and clips are captured from the game engine.</footer>
 </main></body></html>
